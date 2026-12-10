@@ -4,100 +4,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Findetool offers simple and free online tools for PDF, images and QR codes.">
+<meta name="description" content="Free online tools to convert images to PDF, compress images and create QR codes. Simple, fast and secure.">
 <title>Findetool - Free Online Tools</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#f7f9fd;color:#17233c}
-header{background:#fff;border-bottom:1px solid #e8edf5;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:800;color:#2563eb}
-.logo span{color:#17233c}
-nav a{text-decoration:none;color:#475569;margin-left:25px;font-size:14px}
-.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#edf4ff,#f8faff)}
-.hero .tag{display:inline-block;background:#dceaff;color:#2563eb;padding:9px 16px;border-radius:30px;font-size:13px;font-weight:bold;margin-bottom:22px}
-.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.15;margin-bottom:18px;letter-spacing:-1.5px}
-.hero h1 span{color:#2563eb}
-.hero p{color:#64748b;font-size:17px;line-height:1.7;max-width:600px;margin:0 auto 30px}
-.search{max-width:540px;margin:auto;display:flex;background:white;padding:7px;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 25px #1e40af12}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
-.search button{background:#2563eb;color:white;border:0;border-radius:8px;padding:0 22px;font-weight:bold;cursor:pointer}
-.tools{max-width:1100px;margin:65px auto;padding:0 22px}
-.section-head{text-align:center;margin-bottom:35px}
-.section-head h2{font-size:30px;margin-bottom:10px}
-.section-head p{color:#64748b;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:27px;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #17233c10}
-.icon{width:55px;height:55px;border-radius:13px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:20px}
-.card h3{font-size:19px;margin-bottom:10px}
-.card p{color:#64748b;font-size:14px;line-height:1.7;min-height:48px}
-.status{display:inline-block;margin-top:20px;background:#f1f5f9;color:#64748b;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-footer{text-align:center;padding:28px 15px;color:#64748b;font-size:13px;border-top:1px solid #e8edf5;background:white;margin-top:65px}
-@media(max-width:750px){header{padding:18px 5%}nav a{margin-left:12px;font-size:12px}.grid{grid-template-columns:1fr}.hero{padding:65px 18px 50px}.hero p{font-size:15px}.tools{margin:45px auto}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
+header{background:#fff;border-bottom:1px solid #e8edf5;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:800;color:#2459d3}
+nav a{color:#344054;text-decoration:none;margin-left:22px;font-size:15px}
+.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(135deg,#eef4ff,#f7f5ff)}
+.hero h1{font-size:42px;margin:0 0 15px;color:#172b55}
+.hero p{color:#596579;font-size:17px;line-height:1.6}
+.container{max-width:1000px;margin:35px auto;padding:0 18px}
+.tool{background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:28px;box-shadow:0 5px 22px rgba(20,40,80,.05)}
+.tool h2{text-align:center;margin-top:0;color:#1d376b}
+.intro{text-align:center;color:#667085;line-height:1.6}
+.upload{border:2px dashed #9bb5ed;border-radius:13px;padding:35px 15px;text-align:center;background:#f8faff;margin:24px 0}
+.upload p{color:#667085}
+input[type=file]{max-width:100%;margin-top:12px}
+button{border:0;border-radius:9px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:#2459d3;color:white}
+.secondary{background:#edf2ff;color:#2459d3}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+#status{text-align:center;color:#2459d3;font-weight:600;min-height:24px}
+#preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}
+.preview-item{background:#f4f6fa;border:1px solid #e5e9f0;border-radius:10px;padding:10px;text-align:center;overflow:hidden}
+.preview-item img{width:100%;height:110px;object-fit:contain}
+.preview-item p{font-size:12px;overflow-wrap:anywhere;color:#475467}
+.privacy{text-align:center;background:#effaf4;color:#247447;padding:13px;border-radius:9px;font-size:14px;margin-top:20px}
+.section-title{text-align:center;margin:55px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:24px;text-align:center}
+.card .symbol{font-size:32px}
+.card h3{color:#243b68}
+.card p{color:#667085;line-height:1.5}
+.tag{font-size:12px;color:#8a5b12;background:#fff4d6;padding:6px 10px;border-radius:20px}
+footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-top:1px solid #e8edf5}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav a{margin:0 8px}
+ .hero h1{font-size:32px}
+ .tool{padding:19px}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">Find<span>etool</span></div>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#tools">All Tools</a>
-    <a href="#about">About</a>
-  </nav>
+ <div class="logo">Findetool</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#tools">All Tools</a>
+ </nav>
 </header>
 
 <section class="hero">
-  <div class="tag">✦ SIMPLE & FREE ONLINE TOOLS</div>
-  <h1>Useful Tools.<br><span>Made Simple.</span></h1>
-  <p>Make your everyday tasks easier with simple, fast and free online tools. No complicated steps required.</p>
-  <div class="search">
-    <input type="text" id="searchInput" placeholder="Search for a tool...">
-    <button onclick="searchTools()">Search</button>
-  </div>
+ <h1>Useful Tools. Made Simple.</h1>
+ <p>Free online tools to make your everyday tasks easier.<br>Fast, simple and secure.</p>
 </section>
 
-<section class="tools" id="tools">
-  <div class="section-head">
-    <h2>Explore Our Tools</h2>
-    <p>Helpful online tools, all in one place.</p>
+<main class="container">
+ <section class="tool" id="jpg-tool">
+  <h2>JPG to PDF Converter</h2>
+  <p class="intro">Convert your JPG, PNG or WebP images into a PDF file in seconds.</p>
+
+  <div class="upload">
+   <h3>Select Your Images</h3>
+   <p>You can select one or multiple images.</p>
+   <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple>
   </div>
 
-  <div class="grid" id="toolGrid">
-    <div class="card" data-name="jpg to pdf image convert">
-      <div class="icon">📄</div>
-      <h3>JPG to PDF</h3>
-      <p>Convert your JPG images into a PDF document easily.</p>
-      <span class="status">Coming Soon</span>
-    </div>
+  <div id="preview"></div>
 
-    <div class="card" data-name="image compressor photo compress">
-      <div class="icon">🖼️</div>
-      <h3>Image Compressor</h3>
-      <p>Reduce image file size while keeping good image quality.</p>
-      <span class="status">Coming Soon</span>
-    </div>
-
-    <div class="card" data-name="qr code generator">
-      <div class="icon">▦</div>
-      <h3>QR Code Generator</h3>
-      <p>Create QR codes for links, text and other information.</p>
-      <span class="status">Coming Soon</span>
-    </div>
+  <div class="actions">
+   <button class="primary" id="convertBtn" disabled>Convert to PDF</button>
+   <button class="secondary" id="clearBtn" disabled>Clear Images</button>
   </div>
-</section>
 
-<footer id="about">
-  © 2026 Findetool.com. All rights reserved.
+  <div id="status"></div>
+  <div class="privacy">🔒 Your images are processed in your browser. They are not uploaded to our server.</div>
+ </section>
+
+ <h2 class="section-title" id="tools">Explore Our Free Tools</h2>
+
+ <section class="cards">
+  <div class="card">
+   <div class="symbol">🖼️</div>
+   <h3>JPG to PDF</h3>
+   <p>Convert images into PDF documents easily.</p>
+   <span class="tag">Available Now</span>
+  </div>
+  <div class="card">
+   <div class="symbol">📦</div>
+   <h3>Image Compressor</h3>
+   <p>Reduce image file size while keeping good quality.</p>
+   <span class="tag">Coming Soon</span>
+  </div>
+  <div class="card">
+   <div class="symbol">🔳</div>
+   <h3>QR Code Generator</h3>
+   <p>Create QR codes for links and text.</p>
+   <span class="tag">Coming Soon</span>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <p>© 2026 Findetool.com. All rights reserved.</p>
+ <p>Free Online Tools for Everyone</p>
 </footer>
 
 <script>
-function searchTools(){
-  const query=document.getElementById('searchInput').value.toLowerCase().trim();
-  document.querySelectorAll('.card').forEach(card=>{
-    card.style.display=card.dataset.name.includes(query)?'block':'none';
-  });
-}
-document.getElementById('searchInput').addEventListener('input',searchTools);
+const input = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const convertBtn = document.getElementById("convertBtn");
+const clearBtn = document.getElementById("clearBtn");
+const statusBox = document.getElementById("status");
+
+let selectedFiles = [];
+
+input.addEventListener("change", function(){
+ const files = Array.from(input.files || []);
+ selectedFiles = files.filter(file =>
+  ["image/jpeg","image/png","image/webp"].includes(file.type)
+ );
+
+ preview.innerHTML = "";
+
+ selectedFiles.forEach(file => {
+  const reader = new FileReader();
+  reader.onload = function(event){
+   const item = document.createElement("div");
+   item.className = "preview-item";
+   const img = document.createElement("img");
+   img.src = event.target.result;
+   const name = document.createElement("p");
+   name.textContent = file.name;
+   item.appendChild(img);
+   item.appendChild(name);
+   preview.appendChild(item);
+  };
+  reader.readAsDataURL(file);
+ });
+
+ convertBtn.disabled = selectedFiles.length === 0;
+ clearBtn.disabled = selectedFiles.length === 0;
+ statusBox.textContent = selectedFiles.length
+  ? selectedFiles.length + " image(s) selected."
+  : "Please select valid image files.";
+});
+
+clearBtn.addEventListener("click", function(){
+ selectedFiles = [];
+ input.value = "";
+ preview.innerHTML = "";
+ statusBox.textContent = "";
+ convertBtn.disabled = true;
+ clearBtn.disabled = true;
+});
+
+convertBtn.addEventListener("click", async function(){
+ if(!selectedFiles.length) return;
+
+ if(!window.jspdf){
+  statusBox.textContent = "PDF library could not load. Please refresh and try again.";
+  return;
+ }
+
+ convertBtn.disabled = true;
+ statusBox.textContent = "Creating your PDF...";
+
+ try{
+  const {jsPDF} = window.jspdf;
+  const pdf = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const margin = 10;
+  const maxWidth = pageWidth - margin * 2;
+  const maxHeight = pageHeight - margin * 2;
+
+  for(let i=0;i<selectedFiles.length;i++){
+   const file = selectedFiles[i];
+   const dataUrl = await new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+   });
+
+   const image = await new Promise((resolve,reject)=>{
+    const img = new Image();
+    img.onload = ()=>resolve(img);
+    img.onerror = reject;
+    img.src = dataUrl;
+   });
+
+   const canvas = document.createElement("canvas");
+   canvas.width = image.naturalWidth;
+   canvas.height = image.naturalHeight;
+   const ctx = canvas.getContext("2d");
+   ctx.fillStyle = "#ffffff";
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(image,0,0);
+
+   const jpegData = canvas.toDataURL("image/jpeg",0.92);
+   const ratio = Math.min(maxWidth/canvas.width,maxHeight/canvas.height);
+   const width = canvas.width * ratio;
+   const height = canvas.height * ratio;
+   const x = (pageWidth-width)/2;
+   const y = (pageHeight-height)/2;
+
+   if(i>0) pdf.addPage();
+   pdf.addImage(jpegData,"JPEG",x,y,width,height);
+   statusBox.textContent = "Processing image " + (i+1) + " of " + selectedFiles.length + "...";
+  }
+
+  pdf.save("findetool-images.pdf");
+  statusBox.textContent = "Your PDF is ready! Download started.";
+ }catch(error){
+  console.error(error);
+  statusBox.textContent = "Something went wrong. Please try again with different images.";
+ }
+
+ convertBtn.disabled = selectedFiles.length === 0;
+});
 </script>
+
 </body>
 </html>
