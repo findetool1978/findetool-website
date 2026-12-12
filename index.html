@@ -5,177 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Free online JPG to PDF converter and image compressor. Convert and compress images securely in your browser.">
 <title>Free Image Tools - JPG to PDF & Image Compressor | Findetool</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
-// Image Compressor
-const compressInput = document.getElementById("compressInput");
-const compressQuality = document.getElementById("compressQuality");
-const qualityValue = document.getElementById("qualityValue");
-const compressFormat = document.getElementById("compressFormat");
-const compressBtn = document.getElementById("compressBtn");
-const compressClearBtn = document.getElementById("compressClearBtn");
-const compressStatus = document.getElementById("compressStatus");
-const compressSummary = document.getElementById("compressSummary");
-const compressResults = document.getElementById("compressResults");
-
-let compressFiles = [];
-let compressedUrls = [];
-
-function updateCompressorButtons() {
- compressBtn.disabled = compressFiles.length === 0;
- compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
-}
-
-function clearCompressedResults() {
- compressedUrls.forEach(url => URL.revokeObjectURL(url));
- compressedUrls = [];
- compressResults.innerHTML = "";
- compressSummary.style.display = "none";
-}
-
-compressQuality.addEventListener("input", function() {
- qualityValue.textContent = compressQuality.value + "%";
-});
-
-compressInput.addEventListener("change", function() {
- const incoming = Array.from(compressInput.files || []).filter(file =>
-  ["image/jpeg", "image/png", "image/webp"].includes(file.type)
- );
- compressFiles = compressFiles.concat(incoming);
- compressInput.value = "";
- clearCompressedResults();
- updateCompressorButtons();
- compressStatus.textContent = compressFiles.length
-  ? compressFiles.length + " image(s) ready to compress."
-  : "Please select JPG, PNG or WebP images.";
-});
-
-compressClearBtn.addEventListener("click", function() {
- compressFiles = [];
- compressInput.value = "";
- clearCompressedResults();
- compressStatus.textContent = "";
- updateCompressorButtons();
-});
-
-function loadCompressorImage(file) {
- return new Promise((resolve, reject) => {
-  const url = URL.createObjectURL(file);
-  const img = new Image();
-  img.onload = () => resolve({img, url});
-  img.onerror = () => {
-   URL.revokeObjectURL(url);
-   reject(new Error("Could not open " + file.name));
-  };
-  img.src = url;
- });
-}
-
-function outputExtension(mime) {
- if (mime === "image/png") return "png";
- if (mime === "image/webp") return "webp";
- return "jpg";
-}
-
-function makeCompressedBlob(canvas, mime, quality) {
- return new Promise((resolve, reject) => {
-  canvas.toBlob(blob => {
-   if (blob) resolve(blob);
-   else reject(new Error("This image format could not be created by your browser."));
-  }, mime, quality);
- });
-}
-
-compressBtn.addEventListener("click", async function() {
- if (!compressFiles.length) return;
-
- compressBtn.disabled = true;
- compressClearBtn.disabled = true;
- clearCompressedResults();
- const files = compressFiles.slice();
- const mime = compressFormat.value;
- const quality = Number(compressQuality.value) / 100;
- let totalBefore = 0;
- let totalAfter = 0;
- let completed = 0;
-
- try {
-  for (let i = 0; i < files.length; i++) {
-   const file = files[i];
-   compressStatus.textContent = "Compressing image " + (i + 1) + " of " + files.length + "...";
-   const {img, url} = await loadCompressorImage(file);
-
-   const canvas = document.createElement("canvas");
-   canvas.width = img.naturalWidth;
-   canvas.height = img.naturalHeight;
-   const ctx = canvas.getContext("2d");
-   if (!ctx) throw new Error("Your browser could not process this image.");
-
-   // JPG does not support transparency, so use a white background for JPG output.
-   if (mime === "image/jpeg") {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-   }
-   ctx.drawImage(img, 0, 0);
-
-   const blob = await makeCompressedBlob(canvas, mime, mime === "image/png" ? undefined : quality);
-   URL.revokeObjectURL(url);
-
-   const extension = outputExtension(mime);
-   const baseName = file.name.replace(/\.[^.]+$/, "");
-   const outputName = baseName + "-compressed." + extension;
-   const downloadUrl = URL.createObjectURL(blob);
-   compressedUrls.push(downloadUrl);
-
-   totalBefore += file.size;
-   totalAfter += blob.size;
-   completed++;
-
-   const item = document.createElement("div");
-   item.className = "result-item";
-
-   const details = document.createElement("p");
-   const savedPercent = file.size > 0 ? Math.max(0, (1 - blob.size / file.size) * 100) : 0;
-   details.innerHTML = "";
-   details.textContent = outputName + " — " + formatSize(file.size) + " → " + formatSize(blob.size);
-   const small = document.createElement("small");
-   small.textContent = blob.size < file.size
-    ? "Reduced by " + savedPercent.toFixed(1) + "%"
-    : "This output is not smaller than the original.";
-
-   const link = document.createElement("a");
-   link.href = downloadUrl;
-   link.download = outputName;
-   link.textContent = "Download";
-
-   const textWrap = document.createElement("div");
-   textWrap.appendChild(details);
-   textWrap.appendChild(small);
-   item.appendChild(textWrap);
-   item.appendChild(link);
-   compressResults.appendChild(item);
-  }
-
-  const savedBytes = totalBefore - totalAfter;
-  const overallPercent = totalBefore > 0 ? (savedBytes / totalBefore) * 100 : 0;
-  compressSummary.innerHTML =
-   "<strong>Compression complete!</strong><br>" +
-   "Original total: " + formatSize(totalBefore) + "<br>" +
-   "Compressed total: " + formatSize(totalAfter) + "<br>" +
-   (savedBytes > 0
-    ? "Space saved: " + formatSize(savedBytes) + " (" + overallPercent.toFixed(1) + "%)"
-    : "The selected output settings did not reduce the total file size.");
-  compressSummary.style.display = "block";
-  compressStatus.textContent = completed + " image(s) compressed. Use each Download button below.";
- } catch (error) {
-  console.error(error);
-  compressStatus.textContent = "Could not compress the images. Please try another image or output format.";
- } finally {
-  compressBtn.disabled = compressFiles.length === 0;
-  compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
- }
-});
-
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
@@ -200,8 +30,8 @@ button{border:0;border-radius:9px;padding:13px 22px;font-size:15px;font-weight:7
 .secondary{background:#edf2ff;color:#2459d3}
 button:disabled{opacity:.45;cursor:not-allowed}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
-#status{text-align:center;color:#2459d3;font-weight:600;min-height:24px;line-height:1.5}
-#preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}
+#status,#compressStatus{text-align:center;color:#2459d3;font-weight:600;min-height:24px;line-height:1.5}
+#preview,.compress-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}
 .preview-item{position:relative;background:#f4f6fa;border:1px solid #e5e9f0;border-radius:10px;padding:10px;text-align:center;overflow:hidden}
 .preview-item img{width:100%;height:110px;object-fit:contain}
 .preview-item p{font-size:12px;overflow-wrap:anywhere;color:#475467;margin:8px 0 2px}
@@ -209,7 +39,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .remove-image:hover{background:#c62828}
 .privacy{text-align:center;background:#effaf4;color:#247447;padding:13px;border-radius:9px;font-size:14px;margin-top:20px}
 .size-result{display:none;background:#f0f7ff;border:1px solid #cfe0ff;padding:15px;border-radius:10px;text-align:center;margin-top:18px;color:#244b91;line-height:1.7}
-
 .compressor-tool{margin-top:28px}
 .compressor-tool .upload{margin-top:18px}
 .range-row{display:flex;align-items:center;gap:14px}
@@ -220,521 +49,145 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .result-item p{margin:0;color:#344054;font-size:14px;overflow-wrap:anywhere}
 .result-item small{display:block;color:#667085;margin-top:5px}
 .result-item a{display:inline-block;background:#2459d3;color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-size:13px;font-weight:700}
-
 .section-title{text-align:center;margin:50px 0 22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:24px;text-align:center}
 .card .symbol{font-size:32px}
 .card h3{color:#243b68}
 .card p{color:#667085;line-height:1.5}
-.tag{font-size:12px;color:#8a5b12;background:#fff4d6;padding:6px 10px;border-radius:20px}
+.tag{font-size:12px;color:#247447;background:#eaf8ef;padding:6px 10px;border-radius:20px}
 footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-top:1px solid #e8edf5}
-@media(max-width:600px){
- header{justify-content:center;text-align:center}
- nav a{margin:0 8px}
- .hero h1{font-size:30px}
- .tool{padding:19px}
- .settings{grid-template-columns:1fr}
-}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav a{margin:0 8px}.hero h1{font-size:30px}.tool{padding:19px}.settings{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">Findetool</div>
- <nav>
-  <a href="#">Home</a>
-  <a href="#tools">All Tools</a>
- </nav>
-</header>
-
-<section class="hero">
- <h1>Useful Tools. Made Simple.</h1>
- <p>Free online tools to make your everyday tasks easier.<br>Fast, simple and secure.</p>
+<header><div class="logo">Findetool</div><nav><a href="#">Home</a><a href="#tools">All Tools</a></nav></header>
+<section class="hero"><h1>Useful Tools. Made Simple.</h1><p>Free online tools to make your everyday tasks easier.<br>Fast, simple and secure.</p></section>
+<main class="container">
+<section class="tool">
+<h2>JPG to PDF Converter</h2>
+<p class="intro">Convert JPG, PNG and WebP images into PDF. Choose your preferred quality and page size.</p>
+<div class="upload"><h3>Select Your Images</h3><p>Select one or multiple images to create your PDF.</p><input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple></div>
+<div class="settings">
+<div class="field"><label for="quality">PDF Quality</label><select id="quality"><option value="original">Original Quality - Best available</option><option value="high" selected>High Quality</option><option value="medium">Medium Quality</option><option value="small">Small File Size</option></select></div>
+<div class="field"><label for="pageSize">PDF Page Size</label><select id="pageSize"><option value="a4" selected>A4</option><option value="letter">Letter</option><option value="fit">Fit to Image</option></select></div>
+</div>
+<div id="preview"></div>
+<div class="actions"><button class="primary" id="convertBtn" disabled>Convert to PDF</button><button class="secondary" id="clearBtn" disabled>Clear Images</button></div>
+<div id="status"></div><div class="size-result" id="sizeResult"></div>
+<div class="privacy">🔒 Your images are processed in your browser. They are not uploaded to our server.</div>
 </section>
 
-<main class="container">
- <section class="tool">
-  <h2>JPG to PDF Converter</h2>
-  <p class="intro">Convert JPG, PNG and WebP images into PDF. Choose your preferred quality and page size.</p>
-  <div class="upload">
-   <h3>Select Your Images</h3>
-   <p>Select one or multiple images to create your PDF.</p>
-   <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple>
-  </div>
-  <div class="settings">
-   <div class="field">
-    <label for="quality">PDF Quality</label>
-    <select id="quality">
-     <option value="original">Original Quality - Best available</option>
-     <option value="high" selected>High Quality</option>
-     <option value="medium">Medium Quality</option>
-     <option value="small">Small File Size</option>
-    </select>
-   </div>
-   <div class="field">
-    <label for="pageSize">PDF Page Size</label>
-    <select id="pageSize">
-     <option value="a4" selected>A4</option>
-     <option value="letter">Letter</option>
-     <option value="fit">Fit to Image</option>
-    </select>
-   </div>
-  </div>
-  <div id="preview"></div>
+<section class="tool compressor-tool" id="image-compressor">
+<h2>Image Compressor</h2>
+<p class="intro">Reduce JPG, PNG and WebP image file sizes. Adjust quality and download compressed images.</p>
+<div class="upload"><h3>Select Images to Compress</h3><p>You can select one or multiple JPG, PNG or WebP images.</p><input type="file" id="compressInput" accept="image/jpeg,image/png,image/webp" multiple></div>
+<div id="compressPreview" class="compress-preview"></div>
+<div class="settings">
+<div class="field"><label for="compressQuality">Image Quality</label><div class="range-row"><input type="range" id="compressQuality" min="10" max="100" value="75"><span class="range-value" id="qualityValue">75%</span></div></div>
+<div class="field"><label for="compressFormat">Output Format</label><select id="compressFormat"><option value="image/jpeg">JPG</option><option value="image/webp" selected>WebP (smaller size)</option><option value="image/png">PNG (lossless)</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="compressBtn" disabled>Compress Images</button><button class="secondary" id="compressClearBtn" disabled>Clear Images</button></div>
+<div id="compressStatus" role="status"></div><div class="size-result" id="compressSummary"></div><div class="result-list" id="compressResults"></div>
+<div class="privacy">🔒 Your images are compressed in your browser. They are not uploaded to our server.</div>
+</section>
 
-  <div class="actions">
-   <button class="primary" id="convertBtn" disabled>Convert to PDF</button>
-   <button class="secondary" id="clearBtn" disabled>Clear Images</button>
-  </div>
-
-  <div id="status"></div>
-  <div class="size-result" id="sizeResult"></div>
-  <div class="privacy">🔒 Your images are processed in your browser. They are not uploaded to our server.</div>
- </section>
-
- <section class="tool compressor-tool" id="image-compressor">
-  <h2>Image Compressor</h2>
-  <p class="intro">Reduce JPG, PNG and WebP image file sizes. Adjust quality and download compressed images.</p>
-  <div class="upload">
-   <h3>Select Images to Compress</h3>
-   <p>You can select one or multiple JPG, PNG or WebP images.</p>
-   <input type="file" id="compressInput" accept="image/jpeg,image/png,image/webp" multiple>
-  </div>
-  <div class="settings">
-   <div class="field">
-    <label for="compressQuality">Image Quality</label>
-    <div class="range-row">
-     <input type="range" id="compressQuality" min="10" max="100" value="75">
-     <span class="range-value" id="qualityValue">75%</span>
-    </div>
-   </div>
-   <div class="field">
-    <label for="compressFormat">Output Format</label>
-    <select id="compressFormat">
-     <option value="image/jpeg">JPG</option>
-     <option value="image/webp" selected>WebP (smaller size)</option>
-     <option value="image/png">PNG (lossless)</option>
-    </select>
-   </div>
-  </div>
-  <div class="actions">
-   <button class="primary" id="compressBtn" disabled>Compress Images</button>
-   <button class="secondary" id="compressClearBtn" disabled>Clear Images</button>
-  </div>
-  <div id="compressStatus" role="status"></div>
-  <div class="size-result" id="compressSummary"></div>
-  <div class="result-list" id="compressResults"></div>
-  <div class="privacy">🔒 Your images are compressed in your browser. They are not uploaded to our server.</div>
- </section>
-
- <h2 class="section-title" id="tools">Explore Our Free Tools</h2>
- <section class="cards">
-  <div class="card">
-   <div class="symbol">🖼️</div>
-   <h3>JPG to PDF</h3>
-   <p>Convert images into PDF documents with quality options.</p>
-   <span class="tag">Available Now</span>
-  </div>
-  <div class="card">
-   <div class="symbol">📦</div>
-   <h3>Image Compressor</h3>
-   <p>Reduce image file size while keeping good quality.</p>
-   <span class="tag">Coming Soon</span>
-  </div>
-  <div class="card">
-   <div class="symbol">🔳</div>
-   <h3>QR Code Generator</h3>
-   <p>Create QR codes for links and text.</p>
-   <span class="tag">Coming Soon</span>
-  </div>
- </section>
+<h2 class="section-title" id="tools">Explore Our Free Tools</h2>
+<section class="cards">
+<div class="card"><div class="symbol">🖼️</div><h3>JPG to PDF</h3><p>Convert images into PDF documents with quality options.</p><span class="tag">Available Now</span></div>
+<div class="card"><div class="symbol">📦</div><h3>Image Compressor</h3><p>Reduce image file size while keeping good quality.</p><span class="tag">Available Now</span></div>
+<div class="card"><div class="symbol">🔳</div><h3>QR Code Generator</h3><p>Create QR codes for links and text.</p><span class="tag">Coming Soon</span></div>
+</section>
 </main>
-<footer>
- <p>© 2026 Findetool.com. All rights reserved.</p>
- <p>Free Online Tools for Everyone</p>
-</footer>
+<footer><p>© 2026 Findetool.com. All rights reserved.</p><p>Free Online Tools for Everyone</p></footer>
+
 <script>
-const input=document.getElementById("imageInput");
-const preview=document.getElementById("preview");
-const convertBtn=document.getElementById("convertBtn");
-const clearBtn=document.getElementById("clearBtn");
-const statusBox=document.getElementById("status");
-const qualitySelect=document.getElementById("quality");
-const pageSelect=document.getElementById("pageSize");
-const sizeResult=document.getElementById("sizeResult");
+function formatSize(bytes){if(bytes<1024)return bytes+" Bytes";if(bytes<1024*1024)return(bytes/1024).toFixed(1)+" KB";return(bytes/(1024*1024)).toFixed(2)+" MB";}
 
-let selectedFiles=[];
-let previewUrls=[];
-let isConverting=false;
-
-function formatSize(bytes){
- if(bytes<1024)return bytes+" Bytes";
- if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";
- return (bytes/(1024*1024)).toFixed(2)+" MB";
-}
-
-function updateButtons(){
- convertBtn.disabled=selectedFiles.length===0||isConverting;
- clearBtn.disabled=selectedFiles.length===0||isConverting;
-}
-
+/* JPG to PDF */
+const input=document.getElementById("imageInput"),preview=document.getElementById("preview"),convertBtn=document.getElementById("convertBtn"),clearBtn=document.getElementById("clearBtn"),statusBox=document.getElementById("status"),qualitySelect=document.getElementById("quality"),pageSelect=document.getElementById("pageSize"),sizeResult=document.getElementById("sizeResult");
+let selectedFiles=[],previewUrls=[],isConverting=false;
+function updateButtons(){convertBtn.disabled=selectedFiles.length===0||isConverting;clearBtn.disabled=selectedFiles.length===0||isConverting;}
 function renderPreview(){
- previewUrls.forEach(url=>URL.revokeObjectURL(url));
- previewUrls=[];
- preview.innerHTML="";
-
+ previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];preview.innerHTML="";
  selectedFiles.forEach((file,index)=>{
-  const item=document.createElement("div");
-  item.className="preview-item";
-
-  const removeBtn=document.createElement("button");
-  removeBtn.className="remove-image";
-  removeBtn.type="button";
-  removeBtn.textContent="×";
-  removeBtn.title="Remove this image";
-  removeBtn.setAttribute("aria-label","Remove "+file.name);
-  removeBtn.disabled=isConverting;
-  removeBtn.addEventListener("click",function(){
-   if(isConverting)return;
-   selectedFiles.splice(index,1);
-   input.value="";
-   sizeResult.style.display="none";
-   renderPreview();
-   updateButtons();
-   statusBox.textContent=selectedFiles.length
-    ?selectedFiles.length+" image(s) selected."
-    :"No images selected.";
-  });
-
-  const img=document.createElement("img");
-  const imageUrl=URL.createObjectURL(file);
-  previewUrls.push(imageUrl);
-  img.src=imageUrl;
-  img.alt=file.name;
-
-  const name=document.createElement("p");
-  name.textContent=file.name;
-
-  item.appendChild(removeBtn);
-  item.appendChild(img);
-  item.appendChild(name);
-  preview.appendChild(item);
- });
- updateButtons();
+  const item=document.createElement("div");item.className="preview-item";
+  const removeBtn=document.createElement("button");removeBtn.className="remove-image";removeBtn.type="button";removeBtn.textContent="×";removeBtn.title="Remove this image";removeBtn.setAttribute("aria-label","Remove "+file.name);removeBtn.disabled=isConverting;
+  removeBtn.addEventListener("click",function(){if(isConverting)return;selectedFiles.splice(index,1);input.value="";sizeResult.style.display="none";renderPreview();updateButtons();statusBox.textContent=selectedFiles.length?selectedFiles.length+" image(s) selected.":"No images selected.";});
+  const img=document.createElement("img"),imageUrl=URL.createObjectURL(file);previewUrls.push(imageUrl);img.src=imageUrl;img.alt=file.name;
+  const name=document.createElement("p");name.textContent=file.name;item.append(removeBtn,img,name);preview.appendChild(item);
+ });updateButtons();
 }
-
-input.addEventListener("change",function(){
- const newFiles=Array.from(input.files||[]).filter(file=>
-  ["image/jpeg","image/png","image/webp"].includes(file.type)
- );
- selectedFiles=selectedFiles.concat(newFiles);
- input.value="";
- sizeResult.style.display="none";
- renderPreview();
- statusBox.textContent=selectedFiles.length
-  ?selectedFiles.length+" image(s) selected."
-  :"Please select valid image files.";
-});
-
-clearBtn.addEventListener("click",function(){
- if(isConverting)return;
- selectedFiles=[];
- input.value="";
- renderPreview();
- statusBox.textContent="";
- sizeResult.style.display="none";
- updateButtons();
-});
-
-function loadImage(file){
- return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file);
-  const img=new Image();
-  img.onload=()=>resolve({img,url});
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image could not be opened."));};
-  img.src=url;
- });
-}
-
+input.addEventListener("change",function(){const added=Array.from(input.files||[]).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type));selectedFiles=selectedFiles.concat(added);input.value="";sizeResult.style.display="none";renderPreview();statusBox.textContent=selectedFiles.length?selectedFiles.length+" image(s) selected.":"Please select valid image files.";});
+clearBtn.addEventListener("click",function(){if(isConverting)return;selectedFiles=[];input.value="";renderPreview();statusBox.textContent="";sizeResult.style.display="none";updateButtons();});
+function loadImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>resolve({img,url});img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image could not be opened."));};img.src=url;});}
 convertBtn.addEventListener("click",async function(){
- if(!selectedFiles.length||isConverting)return;
- if(!window.jspdf){
-  statusBox.textContent="PDF library could not load. Please refresh and try again.";
-  return;
- }
- isConverting=true;
- renderPreview();
- updateButtons();
- sizeResult.style.display="none";
- statusBox.textContent="Creating your PDF...";
-
- const quality=qualitySelect.value;
- const pageChoice=pageSelect.value;
- const filesToConvert=selectedFiles.slice();
-
- const qualitySettings={
-  original:{jpeg:1,scale:1},
-  high:{jpeg:0.92,scale:1},
-  medium:{jpeg:0.75,scale:0.85},
-  small:{jpeg:0.55,scale:0.70}
- };
-
+ if(!selectedFiles.length||isConverting)return;if(!window.jspdf){statusBox.textContent="PDF library could not load. Please refresh and try again.";return;}
+ isConverting=true;renderPreview();updateButtons();sizeResult.style.display="none";statusBox.textContent="Creating your PDF...";
+ const quality=qualitySelect.value,pageChoice=pageSelect.value,filesToConvert=selectedFiles.slice(),settingsMap={original:{jpeg:1,scale:1},high:{jpeg:.92,scale:1},medium:{jpeg:.75,scale:.85},small:{jpeg:.55,scale:.70}};
  try{
-  const {jsPDF}=window.jspdf;
-  let pdf=null;
-  let originalTotal=filesToConvert.reduce((sum,file)=>sum+file.size,0);
+  const{jsPDF}=window.jspdf;let pdf=null;const originalTotal=filesToConvert.reduce((s,f)=>s+f.size,0);
   for(let i=0;i<filesToConvert.length;i++){
-   const file=filesToConvert[i];
-   statusBox.textContent="Processing image "+(i+1)+" of "+filesToConvert.length+"...";
-   const {img,url}=await loadImage(file);
-   const settings=qualitySettings[quality];
-   const canvas=document.createElement("canvas");
-   canvas.width=Math.max(1,Math.round(img.naturalWidth*settings.scale));
-   canvas.height=Math.max(1,Math.round(img.naturalHeight*settings.scale));
-   const ctx=canvas.getContext("2d");
-   ctx.fillStyle="#ffffff";
-   ctx.fillRect(0,0,canvas.width,canvas.height);
-   ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-   let imageData;
-   let imageType;
-   if(quality==="original" && file.type==="image/jpeg"){
-    imageData=await new Promise((resolve,reject)=>{
-     const reader=new FileReader();
-     reader.onload=()=>resolve(reader.result);
-     reader.onerror=reject;
-     reader.readAsDataURL(file);
-    });
-    imageType="JPEG";
-   }else{
-    imageData=canvas.toDataURL("image/jpeg",settings.jpeg);
-    imageType="JPEG";
-   }
-   let pageWidth,pageHeight;
-   if(pageChoice==="fit"){
-    const mmPerPixel=0.264583;
-    pageWidth=canvas.width*mmPerPixel;
-    pageHeight=canvas.height*mmPerPixel;
-   }else if(pageChoice==="letter"){
-    pageWidth=215.9;pageHeight=279.4;
-   }else{
-    pageWidth=210;pageHeight=297;
-   }
-   if(!pdf){
-    pdf=new jsPDF({
-     orientation:pageWidth>pageHeight?"landscape":"portrait",
-     unit:"mm",
-     format:pageChoice==="fit"?[pageWidth,pageHeight]:pageChoice
-    });
-   }else{
-    pdf.addPage(
-     pageChoice==="fit"?[pageWidth,pageHeight]:pageChoice,
-     pageWidth>pageHeight?"landscape":"portrait"
-    );
-   }
-   if(pageChoice==="fit"){
-    pdf.addImage(imageData,imageType,0,0,pageWidth,pageHeight);
-   }else{
-    const margin=10;
-    const maxWidth=pageWidth-margin*2;
-    const maxHeight=pageHeight-margin*2;
-    const ratio=Math.min(maxWidth/canvas.width,maxHeight/canvas.height);
-    const width=canvas.width*ratio;
-    const height=canvas.height*ratio;
-    pdf.addImage(imageData,imageType,(pageWidth-width)/2,(pageHeight-height)/2,width,height);
-   }
-
+   const file=filesToConvert[i];statusBox.textContent="Processing image "+(i+1)+" of "+filesToConvert.length+"...";
+   const{img,url}=await loadImage(file),settings=settingsMap[quality],canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*settings.scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*settings.scale));
+   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   let imageData,imageType="JPEG";
+   if(quality==="original"&&file.type==="image/jpeg"){imageData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});}else imageData=canvas.toDataURL("image/jpeg",settings.jpeg);
+   let pw,ph;if(pageChoice==="fit"){pw=canvas.width*.264583;ph=canvas.height*.264583;}else if(pageChoice==="letter"){pw=215.9;ph=279.4;}else{pw=210;ph=297;}
+   if(!pdf)pdf=new jsPDF({orientation:pw>ph?"landscape":"portrait",unit:"mm",format:pageChoice==="fit"?[pw,ph]:pageChoice});else pdf.addPage(pageChoice==="fit"?[pw,ph]:pageChoice,pw>ph?"landscape":"portrait");
+   if(pageChoice==="fit")pdf.addImage(imageData,imageType,0,0,pw,ph);else{const margin=10,maxW=pw-2*margin,maxH=ph-2*margin,ratio=Math.min(maxW/canvas.width,maxH/canvas.height),w=canvas.width*ratio,h=canvas.height*ratio;pdf.addImage(imageData,imageType,(pw-w)/2,(ph-h)/2,w,h);}
    URL.revokeObjectURL(url);
   }
-  const blob=pdf.output("blob");
-  const pdfSize=blob.size;
-  pdf.save("findetool-images.pdf");
-
-  statusBox.textContent="Your PDF is ready! Download started.";
-  sizeResult.innerHTML=
-   "<strong>PDF created successfully!</strong><br>"+
-   "Original images total: "+formatSize(originalTotal)+"<br>"+
-   "PDF file size: "+formatSize(pdfSize);
-  sizeResult.style.display="block";
- }catch(error){
-  console.error(error);
-  statusBox.textContent="Something went wrong. Please try again with different images.";
- }
-
- isConverting=false;
- renderPreview();
- updateButtons();
+  const blob=pdf.output("blob"),pdfSize=blob.size;pdf.save("findetool-images.pdf");statusBox.textContent="Your PDF is ready! Download started.";sizeResult.innerHTML="<strong>PDF created successfully!</strong><br>Original images total: "+formatSize(originalTotal)+"<br>PDF file size: "+formatSize(pdfSize);sizeResult.style.display="block";
+ }catch(error){console.error(error);statusBox.textContent="Something went wrong. Please try again with different images.";}
+ isConverting=false;renderPreview();updateButtons();
 });
 
-// Image Compressor
-const compressInput = document.getElementById("compressInput");
-const compressQuality = document.getElementById("compressQuality");
-const qualityValue = document.getElementById("qualityValue");
-const compressFormat = document.getElementById("compressFormat");
-const compressBtn = document.getElementById("compressBtn");
-const compressClearBtn = document.getElementById("compressClearBtn");
-const compressStatus = document.getElementById("compressStatus");
-const compressSummary = document.getElementById("compressSummary");
-const compressResults = document.getElementById("compressResults");
-
-let compressFiles = [];
-let compressedUrls = [];
-
-function updateCompressorButtons() {
- compressBtn.disabled = compressFiles.length === 0;
- compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
+/* Image Compressor with selected-image previews */
+const compressInput=document.getElementById("compressInput"),compressPreview=document.getElementById("compressPreview"),compressQuality=document.getElementById("compressQuality"),qualityValue=document.getElementById("qualityValue"),compressFormat=document.getElementById("compressFormat"),compressBtn=document.getElementById("compressBtn"),compressClearBtn=document.getElementById("compressClearBtn"),compressStatus=document.getElementById("compressStatus"),compressSummary=document.getElementById("compressSummary"),compressResults=document.getElementById("compressResults");
+let compressFiles=[],compressedUrls=[],compressPreviewUrls=[];
+function updateCompressorButtons(){compressBtn.disabled=compressFiles.length===0;compressClearBtn.disabled=compressFiles.length===0&&compressedUrls.length===0;}
+function clearCompressedResults(){compressedUrls.forEach(u=>URL.revokeObjectURL(u));compressedUrls=[];compressResults.innerHTML="";compressSummary.style.display="none";}
+function renderCompressorPreview(){
+ compressPreviewUrls.forEach(u=>URL.revokeObjectURL(u));compressPreviewUrls=[];compressPreview.innerHTML="";
+ compressFiles.forEach((file,index)=>{
+  const item=document.createElement("div");item.className="preview-item";
+  const remove=document.createElement("button");remove.className="remove-image";remove.type="button";remove.textContent="×";remove.title="Remove this image";remove.setAttribute("aria-label","Remove "+file.name);
+  remove.addEventListener("click",function(){compressFiles.splice(index,1);compressInput.value="";clearCompressedResults();renderCompressorPreview();updateCompressorButtons();compressStatus.textContent=compressFiles.length?compressFiles.length+" image(s) selected.":"No images selected.";});
+  const img=document.createElement("img"),url=URL.createObjectURL(file);compressPreviewUrls.push(url);img.src=url;img.alt=file.name;
+  const name=document.createElement("p");name.textContent=file.name;item.append(remove,img,name);compressPreview.appendChild(item);
+ });updateCompressorButtons();
 }
-
-function clearCompressedResults() {
- compressedUrls.forEach(url => URL.revokeObjectURL(url));
- compressedUrls = [];
- compressResults.innerHTML = "";
- compressSummary.style.display = "none";
-}
-
-compressQuality.addEventListener("input", function() {
- qualityValue.textContent = compressQuality.value + "%";
+compressQuality.addEventListener("input",()=>qualityValue.textContent=compressQuality.value+"%");
+compressInput.addEventListener("change",function(){
+ const incoming=Array.from(compressInput.files||[]).filter(f=>["image/jpeg","image/png","image/webp"].includes(f.type));
+ compressFiles=compressFiles.concat(incoming);compressInput.value="";clearCompressedResults();renderCompressorPreview();
+ compressStatus.textContent=compressFiles.length?compressFiles.length+" image(s) ready to compress.":"Please select JPG, PNG or WebP images.";
 });
-
-compressInput.addEventListener("change", function() {
- const incoming = Array.from(compressInput.files || []).filter(file =>
-  ["image/jpeg", "image/png", "image/webp"].includes(file.type)
- );
- compressFiles = compressFiles.concat(incoming);
- compressInput.value = "";
- clearCompressedResults();
- updateCompressorButtons();
- compressStatus.textContent = compressFiles.length
-  ? compressFiles.length + " image(s) ready to compress."
-  : "Please select JPG, PNG or WebP images.";
-});
-
-compressClearBtn.addEventListener("click", function() {
- compressFiles = [];
- compressInput.value = "";
- clearCompressedResults();
- compressStatus.textContent = "";
- updateCompressorButtons();
-});
-
-function loadCompressorImage(file) {
- return new Promise((resolve, reject) => {
-  const url = URL.createObjectURL(file);
-  const img = new Image();
-  img.onload = () => resolve({img, url});
-  img.onerror = () => {
-   URL.revokeObjectURL(url);
-   reject(new Error("Could not open " + file.name));
-  };
-  img.src = url;
- });
-}
-
-function outputExtension(mime) {
- if (mime === "image/png") return "png";
- if (mime === "image/webp") return "webp";
- return "jpg";
-}
-
-function makeCompressedBlob(canvas, mime, quality) {
- return new Promise((resolve, reject) => {
-  canvas.toBlob(blob => {
-   if (blob) resolve(blob);
-   else reject(new Error("This image format could not be created by your browser."));
-  }, mime, quality);
- });
-}
-
-compressBtn.addEventListener("click", async function() {
- if (!compressFiles.length) return;
-
- compressBtn.disabled = true;
- compressClearBtn.disabled = true;
- clearCompressedResults();
- const files = compressFiles.slice();
- const mime = compressFormat.value;
- const quality = Number(compressQuality.value) / 100;
- let totalBefore = 0;
- let totalAfter = 0;
- let completed = 0;
-
- try {
-  for (let i = 0; i < files.length; i++) {
-   const file = files[i];
-   compressStatus.textContent = "Compressing image " + (i + 1) + " of " + files.length + "...";
-   const {img, url} = await loadCompressorImage(file);
-
-   const canvas = document.createElement("canvas");
-   canvas.width = img.naturalWidth;
-   canvas.height = img.naturalHeight;
-   const ctx = canvas.getContext("2d");
-   if (!ctx) throw new Error("Your browser could not process this image.");
-
-   // JPG does not support transparency, so use a white background for JPG output.
-   if (mime === "image/jpeg") {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-   }
-   ctx.drawImage(img, 0, 0);
-
-   const blob = await makeCompressedBlob(canvas, mime, mime === "image/png" ? undefined : quality);
-   URL.revokeObjectURL(url);
-
-   const extension = outputExtension(mime);
-   const baseName = file.name.replace(/\.[^.]+$/, "");
-   const outputName = baseName + "-compressed." + extension;
-   const downloadUrl = URL.createObjectURL(blob);
-   compressedUrls.push(downloadUrl);
-
-   totalBefore += file.size;
-   totalAfter += blob.size;
-   completed++;
-
-   const item = document.createElement("div");
-   item.className = "result-item";
-
-   const details = document.createElement("p");
-   const savedPercent = file.size > 0 ? Math.max(0, (1 - blob.size / file.size) * 100) : 0;
-   details.innerHTML = "";
-   details.textContent = outputName + " — " + formatSize(file.size) + " → " + formatSize(blob.size);
-   const small = document.createElement("small");
-   small.textContent = blob.size < file.size
-    ? "Reduced by " + savedPercent.toFixed(1) + "%"
-    : "This output is not smaller than the original.";
-
-   const link = document.createElement("a");
-   link.href = downloadUrl;
-   link.download = outputName;
-   link.textContent = "Download";
-
-   const textWrap = document.createElement("div");
-   textWrap.appendChild(details);
-   textWrap.appendChild(small);
-   item.appendChild(textWrap);
-   item.appendChild(link);
-   compressResults.appendChild(item);
+compressClearBtn.addEventListener("click",function(){compressFiles=[];compressInput.value="";clearCompressedResults();renderCompressorPreview();compressStatus.textContent="";updateCompressorButtons();});
+function loadCompressorImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>resolve({img,url});img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not open "+file.name));};img.src=url;});}
+function outputExtension(mime){return mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";}
+function makeCompressedBlob(canvas,mime,quality){return new Promise((resolve,reject)=>{canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("This image format could not be created by your browser.")),mime,quality);});}
+compressBtn.addEventListener("click",async function(){
+ if(!compressFiles.length)return;compressBtn.disabled=true;compressClearBtn.disabled=true;clearCompressedResults();
+ const files=compressFiles.slice(),mime=compressFormat.value,quality=Number(compressQuality.value)/100;let totalBefore=0,totalAfter=0,completed=0;
+ try{
+  for(let i=0;i<files.length;i++){
+   const file=files[i];compressStatus.textContent="Compressing image "+(i+1)+" of "+files.length+"...";
+   const{img,url}=await loadCompressorImage(file),canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Your browser could not process this image.");
+   if(mime==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}ctx.drawImage(img,0,0);const blob=await makeCompressedBlob(canvas,mime,mime==="image/png"?undefined:quality);URL.revokeObjectURL(url);
+   const outputName=file.name.replace(/\.[^.]+$/,"")+"-compressed."+outputExtension(mime),downloadUrl=URL.createObjectURL(blob);compressedUrls.push(downloadUrl);totalBefore+=file.size;totalAfter+=blob.size;completed++;
+   const item=document.createElement("div");item.className="result-item";const details=document.createElement("p");details.textContent=outputName+" — "+formatSize(file.size)+" → "+formatSize(blob.size);
+   const small=document.createElement("small"),saved=file.size>0?Math.max(0,(1-blob.size/file.size)*100):0;small.textContent=blob.size<file.size?"Reduced by "+saved.toFixed(1)+"%":"This output is not smaller than the original.";
+   const link=document.createElement("a");link.href=downloadUrl;link.download=outputName;link.textContent="Download";const wrap=document.createElement("div");wrap.append(details,small);item.append(wrap,link);compressResults.appendChild(item);
   }
-
-  const savedBytes = totalBefore - totalAfter;
-  const overallPercent = totalBefore > 0 ? (savedBytes / totalBefore) * 100 : 0;
-  compressSummary.innerHTML =
-   "<strong>Compression complete!</strong><br>" +
-   "Original total: " + formatSize(totalBefore) + "<br>" +
-   "Compressed total: " + formatSize(totalAfter) + "<br>" +
-   (savedBytes > 0
-    ? "Space saved: " + formatSize(savedBytes) + " (" + overallPercent.toFixed(1) + "%)"
-    : "The selected output settings did not reduce the total file size.");
-  compressSummary.style.display = "block";
-  compressStatus.textContent = completed + " image(s) compressed. Use each Download button below.";
- } catch (error) {
-  console.error(error);
-  compressStatus.textContent = "Could not compress the images. Please try another image or output format.";
- } finally {
-  compressBtn.disabled = compressFiles.length === 0;
-  compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
- }
+  const savedBytes=totalBefore-totalAfter,percent=totalBefore>0?savedBytes/totalBefore*100:0;
+  compressSummary.innerHTML="<strong>Compression complete!</strong><br>Original total: "+formatSize(totalBefore)+"<br>Compressed total: "+formatSize(totalAfter)+"<br>"+(savedBytes>0?"Space saved: "+formatSize(savedBytes)+" ("+percent.toFixed(1)+"%)":"The selected output settings did not reduce the total file size.");
+  compressSummary.style.display="block";compressStatus.textContent=completed+" image(s) compressed. Use each Download button below.";
+ }catch(error){console.error(error);compressStatus.textContent="Could not compress the images. Please try another image or output format.";}
+ finally{compressBtn.disabled=compressFiles.length===0;compressClearBtn.disabled=compressFiles.length===0&&compressedUrls.length===0;}
 });
-
 </script>
 </body>
 </html>
