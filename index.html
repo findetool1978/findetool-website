@@ -3,9 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Convert JPG, PNG and WebP images to PDF online. Choose image quality and page size for free.">
-<title>JPG to PDF Converter - Findetool</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta name="description" content="Free online JPG to PDF converter and image compressor. Convert and compress images securely in your browser.">
+<title>Free Image Tools - JPG to PDF & Image Compressor | Findetool</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+// Image Compressor
+const compressInput = document.getElementById("compressInput");
+const compressQuality = document.getElementById("compressQuality");
+const qualityValue = document.getElementById("qualityValue");
+const compressFormat = document.getElementById("compressFormat");
+const compressBtn = document.getElementById("compressBtn");
+const compressClearBtn = document.getElementById("compressClearBtn");
+const compressStatus = document.getElementById("compressStatus");
+const compressSummary = document.getElementById("compressSummary");
+const compressResults = document.getElementById("compressResults");
+
+let compressFiles = [];
+let compressedUrls = [];
+
+function updateCompressorButtons() {
+ compressBtn.disabled = compressFiles.length === 0;
+ compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
+}
+
+function clearCompressedResults() {
+ compressedUrls.forEach(url => URL.revokeObjectURL(url));
+ compressedUrls = [];
+ compressResults.innerHTML = "";
+ compressSummary.style.display = "none";
+}
+
+compressQuality.addEventListener("input", function() {
+ qualityValue.textContent = compressQuality.value + "%";
+});
+
+compressInput.addEventListener("change", function() {
+ const incoming = Array.from(compressInput.files || []).filter(file =>
+  ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+ );
+ compressFiles = compressFiles.concat(incoming);
+ compressInput.value = "";
+ clearCompressedResults();
+ updateCompressorButtons();
+ compressStatus.textContent = compressFiles.length
+  ? compressFiles.length + " image(s) ready to compress."
+  : "Please select JPG, PNG or WebP images.";
+});
+
+compressClearBtn.addEventListener("click", function() {
+ compressFiles = [];
+ compressInput.value = "";
+ clearCompressedResults();
+ compressStatus.textContent = "";
+ updateCompressorButtons();
+});
+
+function loadCompressorImage(file) {
+ return new Promise((resolve, reject) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => resolve({img, url});
+  img.onerror = () => {
+   URL.revokeObjectURL(url);
+   reject(new Error("Could not open " + file.name));
+  };
+  img.src = url;
+ });
+}
+
+function outputExtension(mime) {
+ if (mime === "image/png") return "png";
+ if (mime === "image/webp") return "webp";
+ return "jpg";
+}
+
+function makeCompressedBlob(canvas, mime, quality) {
+ return new Promise((resolve, reject) => {
+  canvas.toBlob(blob => {
+   if (blob) resolve(blob);
+   else reject(new Error("This image format could not be created by your browser."));
+  }, mime, quality);
+ });
+}
+
+compressBtn.addEventListener("click", async function() {
+ if (!compressFiles.length) return;
+
+ compressBtn.disabled = true;
+ compressClearBtn.disabled = true;
+ clearCompressedResults();
+ const files = compressFiles.slice();
+ const mime = compressFormat.value;
+ const quality = Number(compressQuality.value) / 100;
+ let totalBefore = 0;
+ let totalAfter = 0;
+ let completed = 0;
+
+ try {
+  for (let i = 0; i < files.length; i++) {
+   const file = files[i];
+   compressStatus.textContent = "Compressing image " + (i + 1) + " of " + files.length + "...";
+   const {img, url} = await loadCompressorImage(file);
+
+   const canvas = document.createElement("canvas");
+   canvas.width = img.naturalWidth;
+   canvas.height = img.naturalHeight;
+   const ctx = canvas.getContext("2d");
+   if (!ctx) throw new Error("Your browser could not process this image.");
+
+   // JPG does not support transparency, so use a white background for JPG output.
+   if (mime === "image/jpeg") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+   }
+   ctx.drawImage(img, 0, 0);
+
+   const blob = await makeCompressedBlob(canvas, mime, mime === "image/png" ? undefined : quality);
+   URL.revokeObjectURL(url);
+
+   const extension = outputExtension(mime);
+   const baseName = file.name.replace(/\.[^.]+$/, "");
+   const outputName = baseName + "-compressed." + extension;
+   const downloadUrl = URL.createObjectURL(blob);
+   compressedUrls.push(downloadUrl);
+
+   totalBefore += file.size;
+   totalAfter += blob.size;
+   completed++;
+
+   const item = document.createElement("div");
+   item.className = "result-item";
+
+   const details = document.createElement("p");
+   const savedPercent = file.size > 0 ? Math.max(0, (1 - blob.size / file.size) * 100) : 0;
+   details.innerHTML = "";
+   details.textContent = outputName + " — " + formatSize(file.size) + " → " + formatSize(blob.size);
+   const small = document.createElement("small");
+   small.textContent = blob.size < file.size
+    ? "Reduced by " + savedPercent.toFixed(1) + "%"
+    : "This output is not smaller than the original.";
+
+   const link = document.createElement("a");
+   link.href = downloadUrl;
+   link.download = outputName;
+   link.textContent = "Download";
+
+   const textWrap = document.createElement("div");
+   textWrap.appendChild(details);
+   textWrap.appendChild(small);
+   item.appendChild(textWrap);
+   item.appendChild(link);
+   compressResults.appendChild(item);
+  }
+
+  const savedBytes = totalBefore - totalAfter;
+  const overallPercent = totalBefore > 0 ? (savedBytes / totalBefore) * 100 : 0;
+  compressSummary.innerHTML =
+   "<strong>Compression complete!</strong><br>" +
+   "Original total: " + formatSize(totalBefore) + "<br>" +
+   "Compressed total: " + formatSize(totalAfter) + "<br>" +
+   (savedBytes > 0
+    ? "Space saved: " + formatSize(savedBytes) + " (" + overallPercent.toFixed(1) + "%)"
+    : "The selected output settings did not reduce the total file size.");
+  compressSummary.style.display = "block";
+  compressStatus.textContent = completed + " image(s) compressed. Use each Download button below.";
+ } catch (error) {
+  console.error(error);
+  compressStatus.textContent = "Could not compress the images. Please try another image or output format.";
+ } finally {
+  compressBtn.disabled = compressFiles.length === 0;
+  compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
+ }
+});
+
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
@@ -39,6 +209,18 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .remove-image:hover{background:#c62828}
 .privacy{text-align:center;background:#effaf4;color:#247447;padding:13px;border-radius:9px;font-size:14px;margin-top:20px}
 .size-result{display:none;background:#f0f7ff;border:1px solid #cfe0ff;padding:15px;border-radius:10px;text-align:center;margin-top:18px;color:#244b91;line-height:1.7}
+
+.compressor-tool{margin-top:28px}
+.compressor-tool .upload{margin-top:18px}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row input{flex:1;min-width:0}
+.range-value{font-weight:700;color:#2459d3;min-width:48px;text-align:right}
+.result-list{display:grid;gap:12px;margin-top:18px}
+.result-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f8faff;border:1px solid #e4e9f2;border-radius:10px;padding:13px}
+.result-item p{margin:0;color:#344054;font-size:14px;overflow-wrap:anywhere}
+.result-item small{display:block;color:#667085;margin-top:5px}
+.result-item a{display:inline-block;background:#2459d3;color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-size:13px;font-weight:700}
+
 .section-title{text-align:center;margin:50px 0 22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:24px;text-align:center}
@@ -109,6 +291,42 @@ footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-
   <div class="size-result" id="sizeResult"></div>
   <div class="privacy">🔒 Your images are processed in your browser. They are not uploaded to our server.</div>
  </section>
+
+ <section class="tool compressor-tool" id="image-compressor">
+  <h2>Image Compressor</h2>
+  <p class="intro">Reduce JPG, PNG and WebP image file sizes. Adjust quality and download compressed images.</p>
+  <div class="upload">
+   <h3>Select Images to Compress</h3>
+   <p>You can select one or multiple JPG, PNG or WebP images.</p>
+   <input type="file" id="compressInput" accept="image/jpeg,image/png,image/webp" multiple>
+  </div>
+  <div class="settings">
+   <div class="field">
+    <label for="compressQuality">Image Quality</label>
+    <div class="range-row">
+     <input type="range" id="compressQuality" min="10" max="100" value="75">
+     <span class="range-value" id="qualityValue">75%</span>
+    </div>
+   </div>
+   <div class="field">
+    <label for="compressFormat">Output Format</label>
+    <select id="compressFormat">
+     <option value="image/jpeg">JPG</option>
+     <option value="image/webp" selected>WebP (smaller size)</option>
+     <option value="image/png">PNG (lossless)</option>
+    </select>
+   </div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="compressBtn" disabled>Compress Images</button>
+   <button class="secondary" id="compressClearBtn" disabled>Clear Images</button>
+  </div>
+  <div id="compressStatus" role="status"></div>
+  <div class="size-result" id="compressSummary"></div>
+  <div class="result-list" id="compressResults"></div>
+  <div class="privacy">🔒 Your images are compressed in your browser. They are not uploaded to our server.</div>
+ </section>
+
  <h2 class="section-title" id="tools">Explore Our Free Tools</h2>
  <section class="cards">
   <div class="card">
@@ -347,6 +565,176 @@ convertBtn.addEventListener("click",async function(){
  renderPreview();
  updateButtons();
 });
+
+// Image Compressor
+const compressInput = document.getElementById("compressInput");
+const compressQuality = document.getElementById("compressQuality");
+const qualityValue = document.getElementById("qualityValue");
+const compressFormat = document.getElementById("compressFormat");
+const compressBtn = document.getElementById("compressBtn");
+const compressClearBtn = document.getElementById("compressClearBtn");
+const compressStatus = document.getElementById("compressStatus");
+const compressSummary = document.getElementById("compressSummary");
+const compressResults = document.getElementById("compressResults");
+
+let compressFiles = [];
+let compressedUrls = [];
+
+function updateCompressorButtons() {
+ compressBtn.disabled = compressFiles.length === 0;
+ compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
+}
+
+function clearCompressedResults() {
+ compressedUrls.forEach(url => URL.revokeObjectURL(url));
+ compressedUrls = [];
+ compressResults.innerHTML = "";
+ compressSummary.style.display = "none";
+}
+
+compressQuality.addEventListener("input", function() {
+ qualityValue.textContent = compressQuality.value + "%";
+});
+
+compressInput.addEventListener("change", function() {
+ const incoming = Array.from(compressInput.files || []).filter(file =>
+  ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+ );
+ compressFiles = compressFiles.concat(incoming);
+ compressInput.value = "";
+ clearCompressedResults();
+ updateCompressorButtons();
+ compressStatus.textContent = compressFiles.length
+  ? compressFiles.length + " image(s) ready to compress."
+  : "Please select JPG, PNG or WebP images.";
+});
+
+compressClearBtn.addEventListener("click", function() {
+ compressFiles = [];
+ compressInput.value = "";
+ clearCompressedResults();
+ compressStatus.textContent = "";
+ updateCompressorButtons();
+});
+
+function loadCompressorImage(file) {
+ return new Promise((resolve, reject) => {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => resolve({img, url});
+  img.onerror = () => {
+   URL.revokeObjectURL(url);
+   reject(new Error("Could not open " + file.name));
+  };
+  img.src = url;
+ });
+}
+
+function outputExtension(mime) {
+ if (mime === "image/png") return "png";
+ if (mime === "image/webp") return "webp";
+ return "jpg";
+}
+
+function makeCompressedBlob(canvas, mime, quality) {
+ return new Promise((resolve, reject) => {
+  canvas.toBlob(blob => {
+   if (blob) resolve(blob);
+   else reject(new Error("This image format could not be created by your browser."));
+  }, mime, quality);
+ });
+}
+
+compressBtn.addEventListener("click", async function() {
+ if (!compressFiles.length) return;
+
+ compressBtn.disabled = true;
+ compressClearBtn.disabled = true;
+ clearCompressedResults();
+ const files = compressFiles.slice();
+ const mime = compressFormat.value;
+ const quality = Number(compressQuality.value) / 100;
+ let totalBefore = 0;
+ let totalAfter = 0;
+ let completed = 0;
+
+ try {
+  for (let i = 0; i < files.length; i++) {
+   const file = files[i];
+   compressStatus.textContent = "Compressing image " + (i + 1) + " of " + files.length + "...";
+   const {img, url} = await loadCompressorImage(file);
+
+   const canvas = document.createElement("canvas");
+   canvas.width = img.naturalWidth;
+   canvas.height = img.naturalHeight;
+   const ctx = canvas.getContext("2d");
+   if (!ctx) throw new Error("Your browser could not process this image.");
+
+   // JPG does not support transparency, so use a white background for JPG output.
+   if (mime === "image/jpeg") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+   }
+   ctx.drawImage(img, 0, 0);
+
+   const blob = await makeCompressedBlob(canvas, mime, mime === "image/png" ? undefined : quality);
+   URL.revokeObjectURL(url);
+
+   const extension = outputExtension(mime);
+   const baseName = file.name.replace(/\.[^.]+$/, "");
+   const outputName = baseName + "-compressed." + extension;
+   const downloadUrl = URL.createObjectURL(blob);
+   compressedUrls.push(downloadUrl);
+
+   totalBefore += file.size;
+   totalAfter += blob.size;
+   completed++;
+
+   const item = document.createElement("div");
+   item.className = "result-item";
+
+   const details = document.createElement("p");
+   const savedPercent = file.size > 0 ? Math.max(0, (1 - blob.size / file.size) * 100) : 0;
+   details.innerHTML = "";
+   details.textContent = outputName + " — " + formatSize(file.size) + " → " + formatSize(blob.size);
+   const small = document.createElement("small");
+   small.textContent = blob.size < file.size
+    ? "Reduced by " + savedPercent.toFixed(1) + "%"
+    : "This output is not smaller than the original.";
+
+   const link = document.createElement("a");
+   link.href = downloadUrl;
+   link.download = outputName;
+   link.textContent = "Download";
+
+   const textWrap = document.createElement("div");
+   textWrap.appendChild(details);
+   textWrap.appendChild(small);
+   item.appendChild(textWrap);
+   item.appendChild(link);
+   compressResults.appendChild(item);
+  }
+
+  const savedBytes = totalBefore - totalAfter;
+  const overallPercent = totalBefore > 0 ? (savedBytes / totalBefore) * 100 : 0;
+  compressSummary.innerHTML =
+   "<strong>Compression complete!</strong><br>" +
+   "Original total: " + formatSize(totalBefore) + "<br>" +
+   "Compressed total: " + formatSize(totalAfter) + "<br>" +
+   (savedBytes > 0
+    ? "Space saved: " + formatSize(savedBytes) + " (" + overallPercent.toFixed(1) + "%)"
+    : "The selected output settings did not reduce the total file size.");
+  compressSummary.style.display = "block";
+  compressStatus.textContent = completed + " image(s) compressed. Use each Download button below.";
+ } catch (error) {
+  console.error(error);
+  compressStatus.textContent = "Could not compress the images. Please try another image or output format.";
+ } finally {
+  compressBtn.disabled = compressFiles.length === 0;
+  compressClearBtn.disabled = compressFiles.length === 0 && compressedUrls.length === 0;
+ }
+});
+
 </script>
 </body>
 </html>
