@@ -180,7 +180,7 @@ compressBtn.addEventListener("click",async function(){
    if(mime==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}ctx.drawImage(img,0,0);const blob=await makeCompressedBlob(canvas,mime,mime==="image/png"?undefined:quality);URL.revokeObjectURL(url);
    const outputName=file.name.replace(/\.[^.]+$/,"")+"-compressed."+outputExtension(mime),downloadUrl=URL.createObjectURL(blob);compressedUrls.push(downloadUrl);totalBefore+=file.size;totalAfter+=blob.size;completed++;
    const item=document.createElement("div");item.className="result-item";const details=document.createElement("p");details.textContent=outputName+" — "+formatSize(file.size)+" → "+formatSize(blob.size);
-   small.textContent=blob.size<file.size
+   const small=document.createElement("small");small.textContent=blob.size<file.sizesmall.textContent=blob.size<file.size
  ? "Reduced by "+((file.size-blob.size)/file.size*100).toFixed(1)+"% — "+formatSize(file.size-blob.size)+" saved."
  : blob.size>file.size
  ? "File increased by "+formatSize(blob.size-file.size)+". Original file is smaller; keep the original or choose JPG/WebP."
