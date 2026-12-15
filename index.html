@@ -99,6 +99,32 @@ footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-
 <div class="card"><div class="symbol">📦</div><h3>Image Compressor</h3><p>Reduce image file size while keeping good quality.</p><span class="tag">Available Now</span></div>
 <div class="card"><div class="symbol">🔳</div><h3>QR Code Generator</h3><p>Create QR codes for links and text.</p><span class="tag">Coming Soon</span></div>
 </section>
+ 
+<section class="tool" id="qr-generator">
+<h2>QR Code Generator</h2>
+<p class="intro">Create QR codes for website links and text. Free and easy to use.</p>
+<div class="field">
+<label for="qrText">Enter Website Link or Text</label>
+<textarea id="qrText" rows="3" placeholder="Enter your website link or text here"></textarea>
+</div>
+<div class="field">
+<label for="qrSize">QR Code Size</label>
+<select id="qrSize">
+<option value="128">Small</option>
+<option value="200" selected>Medium</option>
+<option value="300">Large</option>
+</select>
+</div>
+<div class="actions">
+<button class="primary" id="qrGenerateBtn">Generate QR Code</button>
+</div>
+<div id="qrStatus" role="status"></div>
+<div id="qrResult" style="text-align:center;margin-top:20px;"></div>
+<button class="primary" id="qrDownloadBtn" style="display:none;">Download QR Code</button>
+</section>
+
+
+
 </main>
 <footer><p>© 2026 Findetool.com. All rights reserved.</p><p>Free Online Tools for Everyone</p></footer>
 
