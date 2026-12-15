@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+ 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -180,7 +181,7 @@ compressBtn.addEventListener("click",async function(){
    const outputName=file.name.replace(/\.[^.]+$/,"")+"-compressed."+outputExtension(mime),downloadUrl=URL.createObjectURL(blob);compressedUrls.push(downloadUrl);totalBefore+=file.size;totalAfter+=blob.size;completed++;
    const item=document.createElement("div");item.className="result-item";const details=document.createElement("p");details.textContent=outputName+" — "+formatSize(file.size)+" → "+formatSize(blob.size);
    small.textContent=blob.size<file.size
- ? "Reduced by "+saved.toFixed(1)+"% — "+formatSize(file.size-blob.size)+" saved."
+ ? "Reduced by "+((file.size-blob.size)/file.size*100).toFixed(1)+"% — "+formatSize(file.size-blob.size)+" saved."
  : blob.size>file.size
  ? "File increased by "+formatSize(blob.size-file.size)+". Original file is smaller; keep the original or choose JPG/WebP."
  : "No size reduction. Original and compressed files are the same size.";
