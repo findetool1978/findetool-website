@@ -62,6 +62,135 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tag{font-size:12px;color:#247447;background:#eaf8ef;padding:6px 10px;border-radius:20px}
 footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-top:1px solid #e8edf5}
 @media(max-width:600px){header{justify-content:center;text-align:center}nav a{margin:0 8px}.hero h1{font-size:30px}.tool{padding:19px}.settings{grid-template-columns:1fr}}
+
+/* Findetool Professional Design */
+body {
+  background: #f3f6fc;
+  color: #172554;
+  line-height: 1.6;
+}
+
+header {
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
+nav a {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #2459d3;
+}
+
+.hero {
+  padding: 75px 18px 65px;
+  background: linear-gradient(135deg, #e5efff, #f0eaff, #ffffff);
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 12px auto;
+}
+
+.container {
+  max-width: 1100px;
+}
+
+.tool {
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 35px rgba(30, 55, 100, 0.08);
+  margin-bottom: 28px;
+}
+
+.tool h2 {
+  font-size: 26px;
+}
+
+.cards {
+  gap: 22px;
+}
+
+.card {
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 6px 22px rgba(30, 55, 100, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(30, 55, 100, 0.12);
+}
+
+.card .symbol {
+  font-size: 40px;
+}
+
+.card h3 {
+  font-size: 19px;
+}
+
+.tag {
+  display: inline-block;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+button,
+.result-item a {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primary:hover,
+.result-item a:hover {
+  background: #1745b0;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+footer {
+  background: #ffffff;
+  line-height: 1.9;
+}
+
+#qrResult canvas,
+#qrResult img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 50px 16px;
+  }
+
+  .tool {
+    padding: 20px;
+  }
+
+  .card {
+    padding: 23px 16px;
+  }
+}
+
 </style>
 </head>
 <body>
