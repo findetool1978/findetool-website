@@ -141,7 +141,48 @@ nav a:hover {
 .card .symbol {
   font-size: 40px;
 }
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
+}
 
+.card {
+  background: linear-gradient(145deg, #ffffff, #f2f6ff);
+  border: 1px solid #dce6f7;
+  border-radius: 20px;
+  padding: 32px 24px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card .symbol {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5edff;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card p {
+  flex-grow: 1;
+}
+
+.card:hover {
+  border-color: #9bb5ed;
+  background: #ffffff;
+  transform: translateY(-6px);
+}
 .card h3 {
   font-size: 19px;
 }
