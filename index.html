@@ -7,6 +7,9 @@
 <meta name="description" content="Free online JPG to PDF converter and image compressor. Convert and compress images securely in your browser.">
 <title>Free Image Tools - JPG to PDF & Image Compressor | Findetool</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+ 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
@@ -218,6 +221,46 @@ compressBtn.addEventListener("click",async function(){
   compressSummary.style.display="block";compressStatus.textContent=completed+" image(s) compressed. Use each Download button below.";
  }catch(error){console.error(error);compressStatus.textContent="Could not compress the images. Please try another image or output format.";}
  finally{compressBtn.disabled=compressFiles.length===0;compressClearBtn.disabled=compressFiles.length===0&&compressedUrls.length===0;}
+});
+
+
+const qrText=document.getElementById("qrText");
+const qrSize=document.getElementById("qrSize");
+const qrGenerateBtn=document.getElementById("qrGenerateBtn");
+const qrDownloadBtn=document.getElementById("qrDownloadBtn");
+const qrResult=document.getElementById("qrResult");
+const qrStatus=document.getElementById("qrStatus");
+
+qrGenerateBtn.addEventListener("click",function(){
+ const value=qrText.value.trim();
+ if(!value){
+  qrStatus.textContent="Please enter a website link or text.";
+  return;
+ }
+ qrResult.innerHTML="";
+ qrDownloadBtn.style.display="none";
+ new QRCode(qrResult,{
+  text:value,
+  width:Number(qrSize.value),
+  height:Number(qrSize.value),
+  correctLevel:QRCode.CorrectLevel.H
+ });
+ qrStatus.textContent="QR Code generated successfully.";
+ qrDownloadBtn.style.display="inline-block";
+});
+
+qrDownloadBtn.addEventListener("click",function(){
+ const canvas=qrResult.querySelector("canvas");
+ const img=qrResult.querySelector("img");
+ const url=canvas?canvas.toDataURL("image/png"):img?img.src:null;
+ if(!url){
+  qrStatus.textContent="Please generate a QR code first.";
+  return;
+ }
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="findetool-qr-code.png";
+ a.click();
 });
 </script>
 </body>
