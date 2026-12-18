@@ -92,7 +92,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .section-title{text-align:center;margin:50px 0 22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:24px;text-align:center}
-.card .symbol{font-size:32px}
+.card .symbol{
+  font-size:32px;
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+}
 .card h3{color:#243b68}
 .card p{color:#667085;line-height:1.5}
 .tag{font-size:12px;color:#247447;background:#eaf8ef;padding:6px 10px;border-radius:20px}
@@ -102,7 +109,7 @@ footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-
     justify-content:center;
     text-align:center;
     padding:14px 12px;
-    gap:12px;
+    gap:12px; 
   }
 
   .logo{
@@ -552,7 +559,7 @@ nav a:hover {
 
 <h2 class="section-title" id="tools">Explore Our Free Tools</h2>
 <section class="cards">
-<div class="card"><div class="symbol">🖼️</div><h3>JPG to PDF</h3><p>Convert images into PDF documents with quality options.</p><span class="tag">Available Now</span></div>
+<div class="card"><div class="symbol"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="18" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m5 16 3-3 2 2 2-2"/><path d="M16 8h5v13H9v-1"/></svg></div><h3>JPG to PDF</h3><p>Convert images into PDF documents with quality options.</p><span class="tag">Available Now</span></div>
 <div class="card"><div class="symbol">📦</div><h3>Image Compressor</h3><p>Reduce image file size while keeping good quality.</p><span class="tag">Available Now</span></div>
 <div class="card"><div class="symbol">🔳</div><h3>QR Code Generator</h3><p>Create QR codes for links and text.</p><span class="tag">Available Now</span></div>
 </section>
