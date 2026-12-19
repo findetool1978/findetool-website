@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create free QR codes for websites, links and text with Findetool.">
+<title>Free QR Code Generator | Findetool</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f7fb;
+ color:#24324a;
+}
+header{
+ background:#172b55;
+ color:white;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:25px;font-weight:700}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:16px;
+ font-size:14px;
+}
+.container{
+ max-width:850px;
+ margin:35px auto;
+ padding:0 18px;
+}
+.back-link{
+ display:inline-block;
+ color:#2459d3;
+ text-decoration:none;
+ font-weight:600;
+ margin-bottom:18px;
+}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{color:#172b55;font-size:32px}
+.hero p{color:#667085;line-height:1.6}
+.tool{
+ background:white;
+ padding:28px;
+ border-radius:16px;
+ box-shadow:0 5px 22px rgba(20,40,80,.08);
+}
+label{
+ display:block;
+ font-weight:700;
+ margin-bottom:9px;
+}
+textarea{
+ width:100%;
+ min-height:115px;
+ padding:14px;
+ border:1px solid #d0d5dd;
+ border-radius:9px;
+ font-size:16px;
+ resize:vertical;
+}
+.settings{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ margin:20px 0;
+}
+.field{flex:1;min-width:150px}
+select{
+ width:100%;
+ padding:12px;
+ border:1px solid #d0d5dd;
+ border-radius:9px;
+ background:white;
+ font-size:15px;
+}
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px 20px;
+ font-size:15px;
+ font-weight:700;
+ cursor:pointer;
+}
+.primary{background:#2459d3;color:white}
+.secondary{background:#e9eef8;color:#243b68}
+button:disabled{opacity:.5;cursor:not-allowed}
+#status{margin-top:16px;color:#c0392b}
+#qrResult{
+ display:none;
+ text-align:center;
+ margin-top:25px;
+ padding:22px;
+ border:1px solid #e4e8f0;
+ border-radius:12px;
+}
+#qrcode{
+ display:flex;
+ justify-content:center;
+ margin:15px auto;
+}
+#qrcode img,#qrcode canvas{
+ max-width:100%;
+ height:auto;
+}
+.download{
+ display:inline-block;
+ margin-top:12px;
+ background:#16834a;
+ color:white;
+ padding:12px 20px;
+ border-radius:9px;
+ text-decoration:none;
+ font-weight:700;
+}
+.privacy{
+ text-align:center;
+ color:#667085;
+ font-size:13px;
+ margin-top:22px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#7b8495;
+}
+@media(max-width:600px){
+ .tool{padding:20px}
+ .hero h1{font-size:27px}
+ header{padding:16px}
+ nav a{margin-left:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Findetool</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#tools">All Tools</a>
+</nav>
+</header>
+
+<main class="container">
+
+<a class="back-link" href="index.html">← Back to All Tools</a>
+
+<section class="hero">
+<h1>QR Code Generator</h1>
+<p>Create free QR codes for website links, text and other information.</p>
+</section>
+
+<section class="tool">
+
+<label for="qrText">Enter Your Text or URL</label>
+<textarea id="qrText" placeholder="Enter a website link or any text here..."></textarea>
+
+<div class="settings">
+<div class="field">
+<label for="qrSize">QR Code Size</label>
+<select id="qrSize">
+<option value="200">200 × 200</option>
+<option value="300" selected>300 × 300</option>
+<option value="400">400 × 400</option>
+</select>
+</div>
+</div>
+
+<button class="primary" id="generateBtn">Generate QR Code</button>
+<button class="secondary" id="clearBtn">Clear</button>
+
+<div id="status" role="status"></div>
+
+<div id="qrResult">
+<h3>Your QR Code</h3>
+<div id="qrcode"></div>
+<a id="downloadBtn" class="download" download="findetool-qr-code.png">Download QR Code</a>
+</div>
+
+<div class="privacy">
+🔒 Your QR code is generated in your browser. Your text is not uploaded to our server.
+</div>
+
+</section>
+</main>
+
+<footer>© 2026 Findetool. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const qrText=document.getElementById("qrText");
+const qrSize=document.getElementById("qrSize");
+const generateBtn=document.getElementById("generateBtn");
+const clearBtn=document.getElementById("clearBtn");
+const qrResult=document.getElementById("qrResult");
+const qrcodeBox=document.getElementById("qrcode");
+const downloadBtn=document.getElementById("downloadBtn");
+const statusBox=document.getElementById("status");
+
+generateBtn.addEventListener("click",function(){
+
+ const text=qrText.value.trim();
+
+ if(!text){
+  statusBox.textContent="Please enter some text or a URL first.";
+  qrResult.style.display="none";
+  return;
+ }
+
+ if(typeof QRCode==="undefined"){
+  statusBox.textContent="QR Code library could not load. Please try again.";
+  return;
+ }
+
+ statusBox.textContent="";
+ qrcodeBox.innerHTML="";
+
+ const size=Number(qrSize.value);
+
+ new QRCode(qrcodeBox,{
+  text:text,
+  width:size,
+  height:size,
+  colorDark:"#000000",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
+ qrResult.style.display="block";
+
+ setTimeout(function(){
+  const canvas=qrcodeBox.querySelector("canvas");
+  const img=qrcodeBox.querySelector("img");
+
+  if(canvas){
+   downloadBtn.href=canvas.toDataURL("image/png");
+  }else if(img && img.src){
+   downloadBtn.href=img.src;
+  }
+ },300);
+
+});
+
+clearBtn.addEventListener("click",function(){
+ qrText.value="";
+ qrcodeBox.innerHTML="";
+ qrResult.style.display="none";
+ statusBox.textContent="";
+});
+</script>
+
+</body>
+</html>
