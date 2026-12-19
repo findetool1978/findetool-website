@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Convert JPG, PNG and WebP images into PDF online for free with Findetool.">
+<title>JPG to PDF Converter - Findetool</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f7f9fc;
+  color:#172033;
+}
+header{
+  background:#fff;
+  border-bottom:1px solid #e8edf5;
+  box-shadow:0 4px 18px rgba(30,55,100,.06);
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#172b55;
+  font-size:25px;
+  font-weight:800;
+  text-decoration:none;
+}
+.logo-icon{
+  width:38px;
+  height:38px;
+  background:#2459d3;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-icon svg{width:23px;height:23px}
+nav a{
+  color:#344563;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  margin-left:22px;
+}
+nav a:hover{color:#2459d3}
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 18px;
+}
+.back-link{
+  display:inline-block;
+  color:#2459d3;
+  text-decoration:none;
+  font-weight:600;
+  margin-bottom:18px;
+}
+.tool{
+  background:#fff;
+  border:1px solid #e8edf5;
+  border-radius:20px;
+  padding:35px;
+  box-shadow:0 8px 28px rgba(30,55,100,.06);
+}
+h1{
+  color:#172b55;
+  font-size:30px;
+  text-align:center;
+  margin:0 0 12px;
+}
+.intro{
+  color:#667085;
+  text-align:center;
+  line-height:1.7;
+  margin:0 auto 28px;
+  max-width:650px;
+}
+.upload{
+  background:#f7f9ff;
+  border:2px dashed #b9c9e8;
+  border-radius:15px;
+  padding:28px 20px;
+  text-align:center;
+}
+.upload h3{color:#243b68;margin:0 0 8px}
+.upload p{color:#667085;margin:0 0 18px}
+input[type="file"]{
+  max-width:100%;
+  padding:10px;
+  background:#fff;
+  border:1px solid #dce3ef;
+  border-radius:8px;
+}
+.settings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:25px;
+}
+.field label{
+  display:block;
+  font-weight:700;
+  color:#344563;
+  margin-bottom:9px;
+}
+.field select{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce3ef;
+  border-radius:9px;
+  background:#fff;
+  color:#344563;
+  font-size:14px;
+}
+#preview{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:15px;
+  margin-top:25px;
+}
+.preview-item{
+  position:relative;
+  border:1px solid #e3e9f2;
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  overflow:hidden;
+}
+.preview-item img{
+  width:100%;
+  height:110px;
+  object-fit:contain;
+  border-radius:7px;
+}
+.preview-item p{
+  font-size:12px;
+  color:#667085;
+  overflow-wrap:anywhere;
+  margin:8px 0 2px;
+}
+.remove-image{
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:25px;
+  height:25px;
+  border:0;
+  border-radius:50%;
+  background:#e5484d;
+  color:#fff;
+  font-size:19px;
+  cursor:pointer;
+}
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+button.primary,button.secondary{
+  padding:14px 22px;
+  border:0;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+button.primary{
+  background:#2459d3;
+  color:#fff;
+  flex:1;
+}
+button.secondary{
+  background:#edf1f8;
+  color:#344563;
+}
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+#status{
+  margin-top:18px;
+  color:#2459d3;
+  text-align:center;
+  font-weight:600;
+  line-height:1.5;
+}
+.size-result{
+  display:none;
+  margin-top:18px;
+  padding:16px;
+  background:#eef8f1;
+  color:#246b3b;
+  border-radius:10px;
+  line-height:1.8;
+  text-align:center;
+}
+.privacy{
+  margin-top:24px;
+  padding:14px;
+  background:#f7f9fc;
+  border-radius:9px;
+  color:#667085;
+  font-size:13px;
+  text-align:center;
+  line-height:1.6;
+}
+footer{
+  text-align:center;
+  color:#7b8495;
+  padding:25px 15px;
+  margin-top:25px;
+  border-top:1px solid #e8edf5;
+}
+@media(max-width:600px){
+  header{padding:15px 18px;flex-wrap:wrap;gap:12px}
+  .logo{font-size:22px}
+  nav a{margin-left:12px;font-size:13px}
+  .container{margin:25px auto}
+  .tool{padding:22px 16px}
+  h1{font-size:25px}
+  .settings{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  button.primary,button.secondary{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">
+    <span class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/>
+      </svg>
+    </span>
+    <span>Findetool</span>
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+  </nav>
+</header>
+
+<main class="container">
+  <a class="back-link" href="index.html">← Back to All Tools</a>
+
+  <section class="tool">
+    <h1>JPG to PDF Converter</h1>
+    <p class="intro">
+      Convert JPG, PNG and WebP images into PDF.
+      Choose your preferred quality and page size.
+    </p>
+
+    <div class="upload">
+      <h3>Select Your Images</h3>
+      <p>Select one or multiple images to create your PDF.</p>
+      <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple>
+    </div>
+
+    <div class="settings">
+      <div class="field">
+        <label for="quality">PDF Quality</label>
+        <select id="quality">
+          <option value="original">Original Quality - Best available</option>
+          <option value="high" selected>High Quality</option>
+          <option value="medium">Medium Quality</option>
+          <option value="small">Small File Size</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pageSize">PDF Page Size</label>
+        <select id="pageSize">
+          <option value="a4" selected>A4</option>
+          <option value="letter">Letter</option>
+          <option value="fit">Fit to Image</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="preview"></div>
+
+    <div class="actions">
+      <button class="primary" id="convertBtn" disabled>Convert to PDF</button>
+      <button class="secondary" id="clearBtn" disabled>Clear Images</button>
+    </div>
+
+    <div id="status"></div>
+    <div class="size-result" id="sizeResult"></div>
+
+    <div class="privacy">
+      🔒 Your images are processed in your browser. They are not uploaded to our server.
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Findetool. All rights reserved.
+</footer>
+
+<script>
+function formatSize(bytes){
+  if(bytes<1024)return bytes+" Bytes";
+  if(bytes<1024*1024)return(bytes/1024).toFixed(1)+" KB";
+  return(bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+/* JPG to PDF */
+const input=document.getElementById("imageInput"),
+preview=document.getElementById("preview"),
+convertBtn=document.getElementById("convertBtn"),
+clearBtn=document.getElementById("clearBtn"),
+statusBox=document.getElementById("status"),
+qualitySelect=document.getElementById("quality"),
+pageSelect=document.getElementById("pageSize"),
+sizeResult=document.getElementById("sizeResult");
+
+let selectedFiles=[],previewUrls=[],isConverting=false;
+
+function updateButtons(){
+  convertBtn.disabled=selectedFiles.length===0||isConverting;
+  clearBtn.disabled=selectedFiles.length===0||isConverting;
+}
+
+function renderPreview(){
+  previewUrls.forEach(url=>URL.revokeObjectURL(url));
+  previewUrls=[];
+  preview.innerHTML="";
+
+  selectedFiles.forEach((file,index)=>{
+    const item=document.createElement("div");
+    item.className="preview-item";
+
+    const removeBtn=document.createElement("button");
+    removeBtn.className="remove-image";
+    removeBtn.type="button";
+    removeBtn.textContent="×";
+    removeBtn.title="Remove this image";
+    removeBtn.setAttribute("aria-label","Remove "+file.name);
+    removeBtn.disabled=isConverting;
+
+    removeBtn.addEventListener("click",function(){
+      if(isConverting)return;
+      selectedFiles.splice(index,1);
+      input.value="";
+      sizeResult.style.display="none";
+      renderPreview();
+      updateButtons();
+      statusBox.textContent=selectedFiles.length
+        ?selectedFiles.length+" image(s) selected."
+        :"No images selected.";
+    });
+
+    const img=document.createElement("img");
+    const imageUrl=URL.createObjectURL(file);
+    previewUrls.push(imageUrl);
+    img.src=imageUrl;
+    img.alt=file.name;
+
+    const name=document.createElement("p");
+    name.textContent=file.name;
+
+    item.append(removeBtn,img,name);
+    preview.appendChild(item);
+  });
+
+  updateButtons();
+}
+
+input.addEventListener("change",function(){
+  const added=Array.from(input.files||[]).filter(f=>
+    ["image/jpeg","image/png","image/webp"].includes(f.type)
+  );
+
+  selectedFiles=selectedFiles.concat(added);
+  input.value="";
+  sizeResult.style.display="none";
+  renderPreview();
+
+  statusBox.textContent=selectedFiles.length
+    ?selectedFiles.length+" image(s) selected."
+    :"Please select valid image files.";
+});
+
+clearBtn.addEventListener("click",function(){
+  if(isConverting)return;
+  selectedFiles=[];
+  input.value="";
+  renderPreview();
+  statusBox.textContent="";
+  sizeResult.style.display="none";
+  updateButtons();
+});
+
+function loadImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+
+    img.onload=()=>resolve({img,url});
+    img.onerror=()=>{
+      URL.revokeObjectURL(url);
+      reject(new Error("Image could not be opened."));
+    };
+
+    img.src=url;
+  });
+}
+
+convertBtn.addEventListener("click",async function(){
+  if(!selectedFiles.length||isConverting)return;
+
+  if(!window.jspdf){
+    statusBox.textContent="PDF library could not load. Please refresh and try again.";
+    return;
+  }
+
+  isConverting=true;
+  renderPreview();
+  updateButtons();
+  sizeResult.style.display="none";
+  statusBox.textContent="Creating your PDF...";
+
+  const quality=qualitySelect.value;
+  const pageChoice=pageSelect.value;
+  const filesToConvert=selectedFiles.slice();
+
+  const settingsMap={
+    original:{jpeg:1,scale:1},
+    high:{jpeg:.92,scale:1},
+    medium:{jpeg:.75,scale:.85},
+    small:{jpeg:.55,scale:.70}
+  };
+
+  try{
+    const{jsPDF}=window.jspdf;
+    let pdf=null;
+
+    const originalTotal=filesToConvert.reduce((s,f)=>s+f.size,0);
+
+    for(let i=0;i<filesToConvert.length;i++){
+      const file=filesToConvert[i];
+
+      statusBox.textContent="Processing image "+(i+1)+" of "+filesToConvert.length+"...";
+
+      const{img,url}=await loadImage(file);
+      const settings=settingsMap[quality];
+      const canvas=document.createElement("canvas");
+
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*settings.scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*settings.scale));
+
+      const ctx=canvas.getContext("2d");
+      ctx.fillStyle="#fff";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+      let imageData,imageType="JPEG";
+
+      if(quality==="original"&&file.type==="image/jpeg"){
+        imageData=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onload=()=>resolve(reader.result);
+          reader.onerror=reject;
+          reader.readAsDataURL(file);
+        });
+      }else{
+        imageData=canvas.toDataURL("image/jpeg",settings.jpeg);
+      }
+
+      let pw,ph;
+
+      if(pageChoice==="fit"){
+        pw=canvas.width*.264583;
+        ph=canvas.height*.264583;
+      }else if(pageChoice==="letter"){
+        pw=215.9;
+        ph=279.4;
+      }else{
+        pw=210;
+        ph=297;
+      }
+
+      if(!pdf){
+        pdf=new jsPDF({
+          orientation:pw>ph?"landscape":"portrait",
+          unit:"mm",
+          format:pageChoice==="fit"?[pw,ph]:pageChoice
+        });
+      }else{
+        pdf.addPage(
+          pageChoice==="fit"?[pw,ph]:pageChoice,
+          pw>ph?"landscape":"portrait"
+        );
+      }
+
+      if(pageChoice==="fit"){
+        pdf.addImage(imageData,imageType,0,0,pw,ph);
+      }else{
+        const margin=10;
+        const maxW=pw-2*margin;
+        const maxH=ph-2*margin;
+        const ratio=Math.min(maxW/canvas.width,maxH/canvas.height);
+        const w=canvas.width*ratio;
+        const h=canvas.height*ratio;
+
+        pdf.addImage(
+          imageData,imageType,
+          (pw-w)/2,(ph-h)/2,w,h
+        );
+      }
+
+      URL.revokeObjectURL(url);
+    }
+
+    const blob=pdf.output("blob");
+    const pdfSize=blob.size;
+
+    pdf.save("findetool-images.pdf");
+
+    statusBox.textContent="Your PDF is ready! Download started.";
+
+    sizeResult.innerHTML=
+      "<strong>PDF created successfully!</strong><br>"+
+      "Original images total: "+formatSize(originalTotal)+"<br>"+
+      "PDF file size: "+formatSize(pdfSize);
+
+    sizeResult.style.display="block";
+
+  }catch(error){
+    console.error(error);
+    statusBox.textContent="Something went wrong. Please try again with different images.";
+  }
+
+  isConverting=false;
+  renderPreview();
+  updateButtons();
+});
+</script>
+
+</body>
+</html>
