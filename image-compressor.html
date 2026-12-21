@@ -9,7 +9,28 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554;line-height:1.6}
 header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 4px 18px rgba(30,55,100,.07)}
-.logo{font-size:28px;font-weight:800;color:#2459d3}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#172b55;
+  font-size:25px;
+  font-weight:800;
+  text-decoration:none;
+}
+.logo-icon{
+  width:38px;
+  height:38px;
+  background:#2459d3;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-icon svg{
+  width:23px;
+  height:23px;
+}
 nav a{color:#344054;text-decoration:none;margin-left:18px;font-weight:600}
 .hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#eaf1ff,#f4f0ff,#fff)}
 .hero h1{font-size:36px;color:#172b55;margin:0 0 10px}
@@ -66,12 +87,19 @@ nav a{margin:0 8px}
 </head>
 <body>
 <header>
-<div class="logo">Findetool</div>
-<nav>
-<a href="index.html">Home</a>
- 
-<a href="index.html#tools">All Tools</a>
-</nav>
+  <a class="logo" href="index.html">
+    <span class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/>
+      </svg>
+    </span>
+    <span>Findetool</span>
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+    <a href="index.html#blog">Blog</a>
+  </nav>
 </header>
   <main class="container">
   <a class="back-link" href="index.html">← Back to All Tools</a>
