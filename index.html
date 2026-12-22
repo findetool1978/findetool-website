@@ -52,9 +52,54 @@ nav a:hover{
   color:#2459d3;
   background:#eef4ff;
 }
-.hero{text-align:center;padding:55px 18px 40px;background:linear-gradient(135deg,#eef4ff,#f7f5ff)}
-.hero h1{font-size:38px;margin:0 0 14px;color:#172b55}
-.hero p{color:#596579;font-size:16px;line-height:1.6}
+.hero{
+  text-align:center;
+  padding:75px 18px 65px;
+  background:linear-gradient(135deg,#eaf1ff,#f3efff);
+  border-radius:0 0 28px 28px;
+}
+.hero-content{
+  max-width:750px;
+  margin:auto;
+}
+.hero-label{
+  display:inline-block;
+  background:#e0eaff;
+  color:#2459d3;
+  padding:7px 15px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:44px;
+  margin:0 0 16px;
+  color:#172b55;
+  line-height:1.2;
+}
+.hero h1 span{color:#3268df}
+.hero p{
+  color:#596579;
+  font-size:17px;
+  line-height:1.7;
+}
+.hero-actions{margin-top:25px}
+.hero-button{
+  display:inline-block;
+  background:#2459d3;
+  color:#fff;
+  text-decoration:none;
+  padding:14px 27px;
+  border-radius:10px;
+  font-weight:700;
+}
+.hero-note{
+  margin-top:18px;
+  color:#667085;
+  font-size:13px;
+}
 .container{max-width:950px;margin:35px auto;padding:0 18px}
 .tool{background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:28px;box-shadow:0 5px 22px rgba(20,40,80,.05)}
 .tool h2{text-align:center;margin-top:0;color:#1d376b}
@@ -111,7 +156,18 @@ footer{text-align:center;color:#7b8495;padding:30px 15px;margin-top:50px;border-
     padding:14px 12px;
     gap:12px; 
   }
-
+  .hero{
+    padding:55px 16px 45px;
+  }
+  .hero h1{
+    font-size:32px;
+  }
+  .hero p{
+    font-size:15px;
+  }
+  .hero-button{
+    padding:12px 22px;
+  }
   .logo{
     justify-content:center;
     font-size:27px;
@@ -581,7 +637,18 @@ nav a:hover {
   <a href="#tools">All Tools</a>
   <a href="#blog">Blog</a>
 </nav></header>
-<section class="hero"><h1>Useful Tools. Made Simple.</h1><p>Free online tools to make your everyday tasks easier.<br>Fast, simple and secure.</p></section>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-label">FREE ONLINE TOOLS</span>
+    <h1>Useful Tools. <span>Made Simple.</span></h1>
+    <p>Free online tools to make your everyday tasks easier.<br>
+    Fast, simple and secure.</p>
+    <div class="hero-actions">
+      <a href="#tools" class="hero-button">Explore All Tools</a>
+    </div>
+    <div class="hero-note">Free to use · Simple · Secure</div>
+  </div>
+</section>
 <main class="container">
 <section class="tool" id="jpg-tool-section" style="display:none;">
 <h2>JPG to PDF Converter</h2>
