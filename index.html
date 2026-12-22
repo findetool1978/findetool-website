@@ -95,6 +95,25 @@ nav a:hover{
   border-radius:10px;
   font-weight:700;
 }
+ .hero-search{
+  max-width:500px;
+  margin:25px auto 0;
+}
+.hero-search input{
+  width:100%;
+  box-sizing:border-box;
+  padding:16px 20px;
+  border:1px solid #d5def0;
+  border-radius:14px;
+  background:#ffffff;
+  font-size:16px;
+  outline:none;
+  box-shadow:0 6px 22px rgba(30,55,100,.08);
+}
+.hero-search input:focus{
+  border-color:#3268df;
+  box-shadow:0 0 0 3px rgba(50,104,223,.12);
+}
 .hero-note{
   margin-top:18px;
   color:#667085;
@@ -646,7 +665,10 @@ nav a:hover {
     <div class="hero-actions">
       <a href="#tools" class="hero-button">Explore All Tools</a>
     </div>
-    <div class="hero-note">Free to use · Simple · Secure</div>
+   <div class="hero-search">
+  <input type="search" id="toolSearch" placeholder="Search for a tool...">
+</div> 
+   <div class="hero-note">Free to use · Simple · Secure</div>
   </div>
 </section>
 <main class="container">
@@ -873,5 +895,19 @@ qrDownloadBtn.addEventListener("click",function(){
     <p class="copyright">© 2026 Findetool. All rights reserved.</p>
   </div>
 </footer>
+<script>
+document.getElementById('toolSearch').addEventListener('input', function() {
+  const query = this.value.toLowerCase().trim();
+
+  document.querySelectorAll('.card').forEach(function(card) {
+    const link = card.closest('a');
+    const matches = card.textContent.toLowerCase().includes(query);
+
+    if (link) {
+      link.style.display = matches ? '' : 'none';
+    }
+  });
+});
+</script>
 </body>
 </html>
