@@ -241,14 +241,46 @@ footer{
 © 2026 Findetool. All rights reserved.
 </footer>
 
+<script src="tools.js"></script>
+
 <script>
-document.getElementById('toolSearch').addEventListener('input',function(){
-  const query=this.value.toLowerCase().trim();
-  document.querySelectorAll('.card').forEach(function(card){
-    card.style.display=card.textContent.toLowerCase().includes(query)?'':'none';
-  });
+const tools = window.findetoolTools || [];
+const toolCards = document.getElementById('toolCards');
+const toolSearch = document.getElementById('toolSearch');
+
+function showTools(search = '') {
+  const query = search.toLowerCase().trim();
+
+  toolCards.innerHTML = '';
+
+  tools
+    .filter(tool =>
+      [tool.name, tool.description, tool.category]
+        .join(' ')
+        .toLowerCase()
+        .includes(query)
+    )
+    .forEach(tool => {
+      const card = document.createElement('a');
+      card.href = tool.url;
+      card.className = 'card';
+
+      card.innerHTML = `
+        <div class="symbol">${tool.icon}</div>
+        <h3>${tool.name}</h3>
+        <p>${tool.description}</p>
+        <span class="tag">${tool.status}</span>
+      `;
+
+      toolCards.appendChild(card);
+    });
+}
+
+showTools();
+
+toolSearch.addEventListener('input', function() {
+  showTools(this.value);
 });
 </script>
-
 </body>
 </html>
