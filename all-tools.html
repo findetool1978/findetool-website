@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Online Tools - Findetool</title>
+<meta name="description" content="Explore free online tools on Findetool. Convert images to PDF, compress images and create QR codes easily.">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f7f9fd;
+  color:#172b55;
+}
+header{
+  background:#fff;
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:1px solid #e8edf5;
+  box-shadow:0 3px 15px rgba(30,55,100,.05);
+}
+.logo{
+  font-size:25px;
+  font-weight:700;
+  color:#2459d3;
+  text-decoration:none;
+}
+nav{display:flex;gap:22px}
+nav a{
+  color:#344563;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+nav a:hover{color:#2459d3}
+.hero{
+  text-align:center;
+  padding:65px 18px 45px;
+  background:linear-gradient(135deg,#eaf1ff,#f3efff);
+}
+.hero h1{
+  font-size:38px;
+  margin:0 0 14px;
+}
+.hero h1 span{color:#3268df}
+.hero p{
+  color:#596579;
+  font-size:16px;
+  line-height:1.7;
+}
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:0 20px;
+}
+.search{
+  max-width:550px;
+  margin:0 auto 35px;
+}
+.search input{
+  width:100%;
+  padding:16px 20px;
+  border:1px solid #d5def0;
+  border-radius:12px;
+  font-size:16px;
+  outline:none;
+}
+.search input:focus{border-color:#3268df}
+.section-title{
+  font-size:23px;
+  margin-bottom:22px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border:1px solid #e8edf5;
+  border-radius:16px;
+  box-shadow:0 5px 20px rgba(30,55,100,.05);
+  text-decoration:none;
+  color:inherit;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(30,55,100,.10);
+}
+.symbol{
+  font-size:30px;
+  margin-bottom:15px;
+}
+.card h3{
+  margin:0 0 10px;
+  color:#243b68;
+}
+.card p{
+  color:#667085;
+  line-height:1.6;
+  font-size:14px;
+}
+.tag{
+  display:inline-block;
+  color:#247447;
+  background:#eaf8ef;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#667085;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:15px}
+  .hero h1{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">🔧 Findetool</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="all-tools.html">All Tools</a>
+<a href="index.html#blog">Blog</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Explore All <span>Tools</span></h1>
+<p>Discover free online tools to make your everyday tasks easier.</p>
+</section>
+
+<main class="container">
+<div class="search">
+<input type="search" id="toolSearch" placeholder="Search for a tool...">
+</div>
+
+<h2 class="section-title">All Available Tools</h2>
+
+<div class="cards" id="toolCards">
+
+<a href="jpg-to-pdf.html" class="card">
+<div class="symbol">📄</div>
+<h3>JPG to PDF</h3>
+<p>Convert your images into PDF files quickly and easily.</p>
+<span class="tag">Available Now</span>
+</a>
+
+<a href="image-compressor.html" class="card">
+<div class="symbol">🖼️</div>
+<h3>Image Compressor</h3>
+<p>Reduce image file size while keeping good quality.</p>
+<span class="tag">Available Now</span>
+</a>
+
+<a href="qr-code-generator.html" class="card">
+<div class="symbol">🔳</div>
+<h3>QR Code Generator</h3>
+<p>Create QR codes for links and text in seconds.</p>
+<span class="tag">Available Now</span>
+</a>
+
+</div>
+</main>
+
+<footer>
+© 2026 Findetool. All rights reserved.
+</footer>
+
+<script>
+document.getElementById('toolSearch').addEventListener('input',function(){
+  const query=this.value.toLowerCase().trim();
+  document.querySelectorAll('.card').forEach(function(card){
+    card.style.display=card.textContent.toLowerCase().includes(query)?'':'none';
+  });
+});
+</script>
+
+</body>
+</html>
