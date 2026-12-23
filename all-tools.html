@@ -83,6 +83,7 @@ nav a:hover{color:#2459d3}
   gap:22px;
 }
 .card{
+  text-align:center;
   background:#fff;
   padding:25px;
   border:1px solid #e8edf5;
@@ -97,8 +98,21 @@ nav a:hover{color:#2459d3}
   box-shadow:0 10px 25px rgba(30,55,100,.10);
 }
 .symbol{
-  font-size:30px;
-  margin-bottom:15px;
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 15px;
+  background:linear-gradient(135deg,#2459d3,#6b8cff);
+  color:#ffffff;
+  border-radius:16px;
+}
+
+.symbol svg{
+  width:30px;
+  height:30px;
+  display:block;
 }
 .card h3{
   margin:0 0 10px;
@@ -117,6 +131,7 @@ nav a:hover{color:#2459d3}
   border-radius:20px;
   font-size:12px;
   font-weight:700;
+  margin:12px auto 0;
 }
 footer{
   text-align:center;
