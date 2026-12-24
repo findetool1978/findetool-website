@@ -281,13 +281,16 @@ function showTools(search = '') {
       card.href = tool.url;
       card.className = 'card';
 
-      card.innerHTML = `
-        <div class="symbol">${tool.icon}</div>
-        <h3>${tool.name}</h3>
-        <p>${tool.description}</p>
-        <span class="tag">${tool.status}</span>
-      `;
+    const iconClass = tool.id === "jpg-to-pdf" ? "pdf-icon" :
+                  tool.id === "image-compressor" ? "compress-icon" :
+                  "qr-icon";
 
+card.innerHTML = `
+  DIL0
+  DIL1
+  DIL2
+  DIL3
+`;
       toolCards.appendChild(card);
     });
 }
