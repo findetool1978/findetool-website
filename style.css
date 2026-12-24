@@ -240,3 +240,12 @@ footer {
   color: #315fdb;
   font-weight: 900;
 }
+.logo {
+  gap: 0 !important;
+  letter-spacing: -2px;
+}
+
+.logo span {
+  margin: 0 !important;
+  padding: 0 !important;
+}
