@@ -390,3 +390,100 @@ footer {
     font-size: 15px;
   }
 }
+
+/* FINDETOOL PREMIUM TOOL CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  max-width: 1100px;
+  margin: 35px auto 65px;
+  padding: 0 20px;
+}
+
+.tool-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cards .card {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 32px 26px;
+  background: #ffffff;
+  border: 1px solid #e5eaf4;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(35, 55, 100, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cards .card:hover {
+  transform: translateY(-7px);
+  border-color: #b9caff;
+  box-shadow: 0 18px 38px rgba(49, 95, 219, 0.13);
+}
+
+.cards .symbol {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: #edf3ff;
+  color: #315fdb;
+}
+
+.cards .symbol svg {
+  width: 42px;
+  height: 42px;
+}
+
+.cards .compress-icon {
+  background: #f1edff;
+  color: #7049d8;
+}
+
+.cards .qr-icon {
+  background: #e9f8f2;
+  color: #15966b;
+}
+
+.cards .card h3 {
+  margin: 0 0 12px;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.cards .card p {
+  margin: 0 0 22px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cards .tag {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #eaf7ef;
+  color: #16834b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 16px;
+  }
+
+  .cards .card {
+    padding: 25px 22px;
+  }
+}
