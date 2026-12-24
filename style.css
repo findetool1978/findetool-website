@@ -217,3 +217,26 @@ footer {
     max-width: 100%;
   }
 }
+
+/* FINDETOOL BRAND LOGO */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.brand-find,
+.brand-tool {
+  color: #172033;
+}
+
+.brand-e {
+  color: #315fdb;
+  font-weight: 900;
+}
