@@ -241,10 +241,21 @@ footer {
   font-weight: 900;
 }
 .logo {
-column-gap: 0 !important;
-  letter-spacing: -2px;
+  gap: 0 !important;
+  letter-spacing: -0.8px;
 }
 
+.logo .logo-icon {
+  margin-right: 8px !important;
+}
+
+.logo .brand-find {
+  margin-right: 3px !important;
+}
+
+.logo .brand-e {
+  margin-right: 3px !important;
+}
 .logo span {
   margin: 0 !important;
   padding: 0 !important;
