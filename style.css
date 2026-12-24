@@ -241,7 +241,7 @@ footer {
   font-weight: 900;
 }
 .logo {
-gap: 8px !important;
+column-gap: 0 !important;
   letter-spacing: -2px;
 }
 
