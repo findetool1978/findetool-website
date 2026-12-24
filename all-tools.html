@@ -281,20 +281,33 @@ function showTools(search = '') {
       card.href = tool.url;
       card.className = 'card';
 
-    const iconClass = tool.id === "jpg-to-pdf" ? "pdf-icon" :
+   const iconClass = tool.id === "jpg-to-pdf" ? "pdf-icon" :
                   tool.id === "image-compressor" ? "compress-icon" :
                   "qr-icon";
 
-card.innerHTML = `
-  DIL0
-  DIL1
-  DIL2
-  DIL3
-`;
+const symbol = document.createElement("div");
+symbol.className = "symbol " + iconClass;
+symbol.innerHTML = tool.icon;
+
+const title = document.createElement("h3");
+title.textContent = tool.name;
+
+const description = document.createElement("p");
+description.textContent = tool.description;
+
+const tag = document.createElement("span");
+tag.className = "tag";
+tag.textContent = tool.status;
+
+card.appendChild(symbol);
+card.appendChild(title);
+card.appendChild(description);
+card.appendChild(tag);
+    });
+}
       toolCards.appendChild(card);
     });
 }
-
 showTools();
 
 toolSearch.addEventListener('input', function() {
