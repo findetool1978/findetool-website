@@ -504,3 +504,8 @@ footer {
   align-self: flex-start;
   margin-top: auto;
 }
+/* Center Homepage Tool Status */
+
+.tool-card-link .card .tag {
+  align-self: center !important;
+}
