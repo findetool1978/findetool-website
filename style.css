@@ -248,23 +248,14 @@ footer {
 .logo span {
   margin: 0 !important;
   padding: 0 !important;
-.brand-find {
+}
+
+.logo .brand-find {
   margin-right: 3px !important;
   display: inline-block;
 }
 
-.brand-e {
+.logo .brand-e {
   margin-right: 3px !important;
   display: inline-block;
-}
-.brand-find {
-  margin-right: 4px !important;
-}
-
-.brand-e {
-  margin-right: 4px !important;
-}
-
-.brand-tool {
-  margin-left: 0 !important;
 }
