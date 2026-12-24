@@ -487,3 +487,20 @@ footer {
     padding: 25px 22px;
   }
 }
+/* Align All Tool Cards */
+
+.cards .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  box-sizing: border-box;
+}
+
+.cards .card p {
+  flex-grow: 1;
+}
+
+.cards .card .tag {
+  align-self: flex-start;
+  margin-top: auto;
+}
