@@ -567,3 +567,37 @@ footer {
     padding: 8px 12px;
   }
 }
+/* PREMIUM LOGO DESIGN */
+
+.home-page .logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.home-page .logo-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-right: 10px !important;
+  box-shadow: 0 4px 12px rgba(49, 95, 219, 0.22);
+}
+
+.home-page .logo .brand-find {
+  color: #172b4d;
+}
+
+.home-page .logo .brand-e {
+  color: #315fdb;
+}
+
+.home-page .logo .brand-tool {
+  color: #172b4d;
+}
