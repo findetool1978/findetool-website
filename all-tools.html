@@ -283,7 +283,7 @@ function showTools(search = '') {
       card.className = 'card';
 
       const symbol = document.createElement('div');
-      symbol.className = 'symbol';
+     symbol.className = 'symbol ' + (tool.id === 'image-compressor' ? 'compress-icon' : tool.id === 'qr-code-generator' ? 'qr-icon' : 'pdf-icon');
       symbol.innerHTML = tool.icon;
 
       const title = document.createElement('h3');
