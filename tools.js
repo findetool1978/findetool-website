@@ -1,10 +1,11 @@
+
 window.findetoolTools = [
   {
     id: "jpg-to-pdf",
     name: "JPG to PDF",
     description: "Convert images into PDF documents with quality options.",
     url: "jpg-to-pdf.html",
-    icon: `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="12" height="18" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m5 16 3-3 2 2 2-2"/><path d="M16 8h5v13H9v-1"/></svg>`,
+    icon: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none"><rect x="9" y="4" width="25" height="35" rx="5" stroke="currentColor" stroke-width="2.5"/><path d="M27 4v10h8" stroke="currentColor" stroke-width="2.5"/><path d="M15 25h13M15 30h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="22" y="27" width="20" height="14" rx="4" fill="#315fdb"/><path d="M26 34h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>`,
     category: "PDF Tools",
     status: "Available Now",
     featured: true
@@ -14,7 +15,7 @@ window.findetoolTools = [
     name: "Image Compressor",
     description: "Reduce image file size while keeping good quality.",
     url: "image-compressor.html",
-    icon: `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8l-3 4 3 4M16 8l3 4-3 4M14 7l-4 10"/></svg>`,
+    icon: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none"><rect x="6" y="7" width="36" height="34" rx="7" stroke="currentColor" stroke-width="2.5"/><path d="M17 17l-7 7 7 7M31 17l7 7-7 7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 15l-6 18" stroke="#7049d8" stroke-width="3" stroke-linecap="round"/></svg>`,
     category: "Image Tools",
     status: "Available Now",
     featured: true
@@ -24,7 +25,7 @@ window.findetoolTools = [
     name: "QR Code Generator",
     description: "Create QR codes for links and text.",
     url: "qr-code-generator.html",
-    icon: `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M16 13h2v2h-2zM20 17v4h-4M13 17v4h2"/></svg>`,
+    icon: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none"><rect x="5" y="5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="3"/><rect x="10" y="10" width="5" height="5" fill="currentColor"/><rect x="28" y="5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="3"/><rect x="33" y="10" width="5" height="5" fill="currentColor"/><rect x="5" y="28" width="15" height="15" rx="2" stroke="currentColor" stroke-width="3"/><rect x="10" y="33" width="5" height="5" fill="currentColor"/><path d="M28 28h5v5h-5zM38 28h5v5h-5zM28 38h5v5h-5zM38 38h5v5h-5z" fill="#7049d8"/></svg>`,
     category: "Other Tools",
     status: "Available Now",
     featured: true
