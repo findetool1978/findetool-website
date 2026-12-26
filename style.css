@@ -509,3 +509,61 @@ footer {
 .tool-card-link .card .tag {
   align-self: center !important;
 }
+
+/* HOMEPAGE - PREMIUM HEADER */
+
+.home-page header {
+  min-height: 82px;
+  padding: 14px clamp(20px, 5vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e8edf5;
+  box-shadow: 0 6px 24px rgba(30, 55, 100, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.home-page header nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-page header nav a {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.home-page header nav a:first-child {
+  color: #315fdb;
+  background: #eef3ff;
+}
+
+.home-page header nav a:hover {
+  color: #315fdb;
+  background: #eef3ff;
+}
+
+@media (max-width: 600px) {
+  .home-page header {
+    flex-direction: column;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .home-page header nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .home-page header nav a {
+    padding: 8px 12px;
+  }
+}
