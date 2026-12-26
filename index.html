@@ -969,7 +969,47 @@ qrDownloadBtn.addEventListener("click",function(){
   </div>
 </footer>
 <script src="tools.js"></script>
+<script>
+const homeCards = document.querySelector('.cards');
+const homeTools = (window.findetoolTools || []).filter(tool => tool.featured);
 
+if (homeCards) {
+  homeCards.innerHTML = '';
+
+  homeTools.forEach(tool => {
+    const link = document.createElement('a');
+    link.href = tool.url;
+    link.className = 'tool-card-link';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const symbol = document.createElement('div');
+    const iconClass = tool.id === 'image-compressor'
+      ? 'compress-icon'
+      : tool.id === 'qr-code-generator'
+      ? 'qr-icon'
+      : 'pdf-icon';
+
+    symbol.className = 'symbol ' + iconClass;
+    symbol.innerHTML = tool.icon;
+
+    const title = document.createElement('h3');
+    title.textContent = tool.name;
+
+    const description = document.createElement('p');
+    description.textContent = tool.description;
+
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = tool.status;
+
+    card.append(symbol, title, description, tag);
+    link.appendChild(card);
+    homeCards.appendChild(link);
+  });
+}
+</script>
 <script>
 const searchInput = document.getElementById('toolSearch');
 
