@@ -519,17 +519,19 @@ footer {
   color: #172b4d;
 }
 
-/* HEADER */
+
+/* FINDETOOL PREMIUM HEADER */
+
 .home-page header {
-  min-height: 74px;
-  padding: 11px clamp(18px, 5vw, 72px);
+  min-height: 82px;
+  padding: 12px clamp(20px, 5vw, 76px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  background: #ffffff;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid #e8edf5;
-  box-shadow: 0 3px 14px rgba(30, 55, 100, 0.045);
+  box-shadow: 0 5px 20px rgba(30, 55, 100, 0.07);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -539,23 +541,23 @@ footer {
   display: flex;
   align-items: center;
   gap: 0;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 850;
   font-style: normal;
-  letter-spacing: -1.1px;
+  letter-spacing: -1.2px;
   white-space: nowrap;
 }
 
 .home-page .logo-icon {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 10px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #315fdb, #7954e8);
-  box-shadow: 0 5px 13px rgba(49, 95, 219, 0.20);
+  margin-right: 11px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2459d3, #7954e8);
+  box-shadow: 0 6px 16px rgba(49, 95, 219, 0.25);
 }
 
 .home-page .brand-find,
@@ -570,24 +572,61 @@ footer {
 .home-page header nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  padding: 5px;
+  background: #f4f6fb;
+  border: 1px solid #e9edf5;
+  border-radius: 14px;
 }
 
 .home-page header nav a {
   margin: 0;
-  padding: 10px 16px;
-  border-radius: 9px;
+  padding: 11px 19px;
+  border-radius: 10px;
   color: #475467;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
-.home-page header nav a:first-child,
+.home-page header nav a:first-child {
+  color: #ffffff;
+  background: linear-gradient(135deg, #315fdb, #536fe4);
+  box-shadow: 0 3px 9px rgba(49, 95, 219, 0.20);
+}
+
 .home-page header nav a:hover {
   color: #315fdb;
-  background: #eef3ff;
+  background: #e7edff;
+}
+
+.home-page header nav a:first-child:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #244bb8, #485ed0);
+}
+
+@media (max-width: 760px) {
+  .home-page header {
+    min-height: auto;
+    padding: 13px 15px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .home-page .logo {
+    font-size: 27px;
+  }
+
+  .home-page header nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-page header nav a {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
 }
 
 /* HERO */
