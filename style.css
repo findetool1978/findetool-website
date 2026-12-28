@@ -1129,3 +1129,183 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* HOMEPAGE INFORMATION SECTIONS */
+
+.home-page .home-info-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.home-page .section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 34px;
+}
+
+.home-page .section-label {
+  display: inline-block;
+  color: #6552c8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.home-page .section-heading h2 {
+  color: #172033;
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.home-page .section-heading p {
+  color: #647084;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.home-page .info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-page .info-card {
+  background: #ffffff;
+  border: 1px solid #e8ebf3;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 6px 22px rgba(31, 41, 75, 0.045);
+}
+
+.home-page .info-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eef0ff;
+  color: #6552c8;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.home-page .info-card h3 {
+  color: #172033;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.home-page .info-card p {
+  color: #647084;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.home-page .why-findetool {
+  max-width: none;
+  background: #f7f8fc;
+}
+
+.home-page .why-findetool .info-grid,
+.home-page .why-findetool .section-heading {
+  max-width: 1072px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-page .home-faq {
+  max-width: 850px;
+}
+
+.home-page .faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.home-page .faq-item {
+  background: #ffffff;
+  border: 1px solid #e8ebf3;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.home-page .faq-item summary {
+  color: #172033;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.home-page .faq-item p {
+  color: #647084;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0 0;
+}
+
+.home-page .home-final-cta {
+  text-align: center;
+  padding: 54px 24px;
+  margin: 20px auto 0;
+  background: linear-gradient(135deg, #f0f3ff, #f8f5ff);
+}
+
+.home-page .home-final-cta h2 {
+  color: #172033;
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.home-page .home-final-cta p {
+  color: #647084;
+  font-size: 15px;
+  margin: 0 0 22px;
+}
+
+.home-page .home-cta-button {
+  display: inline-block;
+  background: #6552c8;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 13px 25px;
+  border-radius: 10px;
+}
+
+.home-page .home-cta-button:hover {
+  background: #5140ad;
+}
+
+@media (max-width: 760px) {
+  .home-page .home-info-section {
+    padding: 46px 18px;
+  }
+
+  .home-page .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .home-page .info-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .home-page .info-card {
+    padding: 23px 20px;
+  }
+
+  .home-page .home-final-cta {
+    padding: 42px 18px;
+  }
+
+  .home-page .home-final-cta h2 {
+    font-size: 24px;
+  }
+}
