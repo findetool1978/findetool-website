@@ -846,15 +846,14 @@ footer {
 .home-page .hero {
   position: relative;
   text-align: center;
-  padding: 48px 20px 42px;
+  padding: 40px 20px 34px;
   margin: 0;
-  border-radius: 0 0 28px 28px;
+  border-radius: 0 0 24px 24px;
   background:
     radial-gradient(ellipse at 15% 10%, rgba(205, 220, 255, 0.55), transparent 42%),
     radial-gradient(ellipse at 85% 20%, rgba(225, 211, 255, 0.55), transparent 42%),
     linear-gradient(135deg, #f0f5ff, #f8f6ff 55%, #ffffff);
 }
-
 .home-page .hero-content {
   max-width: 790px;
   margin: 0 auto;
