@@ -31,6 +31,7 @@ window.findetoolTools = [
     status: "Available Now",
     featured: true
   },
+    {
     id: "qr-code-generator",
     name: "QR Code Generator",
     description: "Create QR codes for links and text.",
