@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resize JPG, PNG and WebP images online for free. Adjust image width and height, maintain aspect ratio and download resized images with FindETool.">
+<title>Free Image Resizer Online | Resize JPG, PNG & WebP | FindETool</title>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://findetool.com/image-resizer">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554;line-height:1.6}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 4px 18px rgba(30,55,100,.07)}
+.logo{display:flex;align-items:center;gap:10px;color:#172b55;font-size:25px;font-weight:800;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:#2459d3;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:23px;height:23px}
+nav a{color:#344054;text-decoration:none;margin-left:22px;font-size:15px;font-weight:600;padding:10px 14px;border-radius:9px;transition:all .25s ease}
+nav a:hover{color:#2459d3;background:#eef4ff}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#eaf1ff,#f4f0ff,#fff)}
+.hero h1{font-size:36px;color:#172b55;margin:0 0 10px}
+.hero p{color:#596579;margin:0}
+.container{max-width:950px;margin:35px auto;padding:0 18px}
+.tool{background:#fff;border:1px solid #e4e9f2;border-radius:18px;padding:28px;box-shadow:0 8px 28px rgba(30,55,100,.07)}
+.tool h2{text-align:center;color:#1d376b}
+.intro{text-align:center;color:#667085}
+.upload{border:2px dashed #9bb5ed;border-radius:13px;padding:28px 15px;text-align:center;background:#f8faff;margin:22px 0}
+.upload p{color:#667085}
+input[type=file]{max-width:100%;margin-top:12px}
+.preview-box{display:none;text-align:center;background:#f8faff;border:1px solid #e4e9f2;border-radius:12px;padding:16px;margin:20px 0}
+.preview-box img{max-width:100%;max-height:300px;object-fit:contain}
+.preview-box p{font-size:13px;color:#667085;overflow-wrap:anywhere}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px;color:#344054}
+.field input[type=number],.field select{width:100%;padding:13px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;font-size:15px}
+.field input:disabled{background:#f2f4f7;color:#667085}
+.ratio-option{display:flex;align-items:center;gap:9px;background:#f8faff;border:1px solid #e4e9f2;border-radius:9px;padding:13px;margin:18px 0;color:#344054;font-size:14px}
+.ratio-option input{width:18px;height:18px}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row input{flex:1;min-width:0}
+.range-value{font-weight:700;color:#2459d3;min-width:45px;text-align:right}
+button{border:0;border-radius:9px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:#2459d3;color:#fff}
+.secondary{background:#edf2ff;color:#2459d3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+#resizeStatus{text-align:center;color:#2459d3;font-weight:600;min-height:24px}
+.result{display:none;background:#f0f7ff;border:1px solid #cfe0ff;padding:17px;border-radius:10px;text-align:center;margin-top:18px;color:#244b91}
+.result a{display:inline-block;background:#2459d3;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:700;margin-top:12px}
+.privacy{text-align:center;background:#effaf4;color:#247447;padding:13px;border-radius:9px;font-size:14px;margin-top:20px}
+.back{text-align:center;margin:25px}
+.back-link{display:inline-block;color:#2459d3;text-decoration:none;font-weight:600;margin-bottom:18px}
+footer{text-align:center;color:#7b8495;padding:25px;margin-top:35px}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav a{margin:0 8px}
+.hero h1{font-size:29px}
+.tool{padding:19px}
+.settings{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">
+<span class="logo-icon">
+<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/>
+</svg>
+</span>
+<span class="brand-find">Find</span><span class="brand-e">E</span><span class="brand-tool">Tool</span>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="all-tools.html">All Tools</a>
+<a href="index.html#blog">Blog</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<h1>Image Resizer</h1>
+<p>Resize JPG, PNG and WebP images to your desired dimensions.</p>
+</section>
+
+<div class="container">
+<a class="back-link" href="all-tools.html">← Back to All Tools</a>
+
+<section class="tool">
+<h2>Resize Your Image</h2>
+<p class="intro">Choose an image, enter your desired dimensions and download it.</p>
+
+<div class="upload">
+<h3>Select an Image</h3>
+<p>Supported formats: JPG, PNG and WebP.</p>
+<input type="file" id="resizeInput" accept="image/jpeg,image/png,image/webp">
+</div>
+
+<div class="preview-box" id="previewBox">
+<img id="imagePreview" alt="Selected image preview">
+<p id="originalInfo"></p>
+</div>
+
+<div class="settings">
+<div class="field">
+<label for="resizeWidth">Width (pixels)</label>
+<input type="number" id="resizeWidth" min="1" max="12000" placeholder="Enter width" disabled>
+</div>
+<div class="field">
+<label for="resizeHeight">Height (pixels)</label>
+<input type="number" id="resizeHeight" min="1" max="12000" placeholder="Enter height" disabled>
+</div>
+<div class="field">
+<label for="resizeFormat">Output Format</label>
+<select id="resizeFormat" disabled>
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp" selected>WebP</option>
+</select>
+</div>
+<div class="field">
+<label for="resizeQuality">Image Quality</label>
+<div class="range-row">
+<input type="range" id="resizeQuality" min="10" max="100" value="85" disabled>
+<span class="range-value" id="qualityValue">85%</span>
+</div>
+</div>
+</div>
+
+<label class="ratio-option">
+<input type="checkbox" id="keepRatio" checked disabled>
+Maintain aspect ratio
+</label>
+
+<div class="actions">
+<button class="primary" id="resizeBtn" disabled>Resize Image</button>
+<button class="secondary" id="resetBtn" disabled>Reset</button>
+</div>
+
+<div id="resizeStatus" role="status"></div>
+<div class="result" id="resizeResult"></div>
+
+<div class="privacy">🔒 Your image is resized in your browser. It is not uploaded to our server.</div>
+</section>
+</div>
+</main>
+
+<footer>© 2026 FindETool. All rights reserved.</footer>
+
+<script>
+const resizeInput=document.getElementById("resizeInput");
+const resizeWidth=document.getElementById("resizeWidth");
+const resizeHeight=document.getElementById("resizeHeight");
+const resizeFormat=document.getElementById("resizeFormat");
+const resizeQuality=document.getElementById("resizeQuality");
+const qualityValue=document.getElementById("qualityValue");
+const keepRatio=document.getElementById("keepRatio");
+const resizeBtn=document.getElementById("resizeBtn");
+const resetBtn=document.getElementById("resetBtn");
+const resizeStatus=document.getElementById("resizeStatus");
+const resizeResult=document.getElementById("resizeResult");
+const previewBox=document.getElementById("previewBox");
+const imagePreview=document.getElementById("imagePreview");
+const originalInfo=document.getElementById("originalInfo");
+
+let selectedFile=null;
+let originalImage=null;
+let originalUrl=null;
+let downloadUrl=null;
+let originalRatio=1;
+
+function clearResult(){
+if(downloadUrl){
+URL.revokeObjectURL(downloadUrl);
+downloadUrl=null;
+}
+resizeResult.style.display="none";
+resizeResult.innerHTML="";
+}
+
+function enableControls(enabled){
+resizeWidth.disabled=!enabled;
+resizeHeight.disabled=!enabled;
+resizeFormat.disabled=!enabled;
+resizeQuality.disabled=!enabled;
+keepRatio.disabled=!enabled;
+resizeBtn.disabled=!enabled;
+resetBtn.disabled=!enabled;
+}
+
+function updateQuality(){
+qualityValue.textContent=resizeQuality.value+"%";
+}
+
+function updateHeight(){
+if(!originalImage||!keepRatio.checked)return;
+const width=Number(resizeWidth.value);
+if(width>0){
+resizeHeight.value=Math.max(1,Math.round(width/originalRatio));
+}
+}
+
+function updateWidth(){
+if(!originalImage||!keepRatio.checked)return;
+const height=Number(resizeHeight.value);
+if(height>0){
+resizeWidth.value=Math.max(1,Math.round(height*originalRatio));
+}
+}
+
+resizeInput.addEventListener("change",function(){
+const file=this.files&&this.files[0];
+if(!file)return;
+
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+resizeStatus.textContent="Please select a JPG, PNG or WebP image.";
+this.value="";
+return;
+}
+
+clearResult();
+if(originalUrl)URL.revokeObjectURL(originalUrl);
+
+selectedFile=file;
+originalUrl=URL.createObjectURL(file);
+const img=new Image();
+
+resizeStatus.textContent="Loading image...";
+img.onload=function(){
+originalImage=img;
+originalRatio=img.naturalWidth/img.naturalHeight;
+resizeWidth.value=img.naturalWidth;
+resizeHeight.value=img.naturalHeight;
+imagePreview.src=originalUrl;
+originalInfo.textContent="Original size: "+img.naturalWidth+" × "+img.naturalHeight+" pixels | File size: "+formatSize(file.size);
+previewBox.style.display="block";
+enableControls(true);
+resizeStatus.textContent="Image ready. Enter your desired dimensions.";
+};
+
+img.onerror=function(){
+resizeStatus.textContent="Could not open this image. Please try another file.";
+enableControls(false);
+};
+
+img.src=originalUrl;
+});
+
+resizeWidth.addEventListener("input",function(){
+updateHeight();
+clearResult();
+});
+
+resizeHeight.addEventListener("input",function(){
+updateWidth();
+clearResult();
+});
+
+keepRatio.addEventListener("change",function(){
+if(this.checked){
+updateHeight();
+}
+});
+
+resizeQuality.addEventListener("input",updateQuality);
+resizeFormat.addEventListener("change",clearResult);
+
+function formatSize(bytes){
+if(bytes<1024)return bytes+" Bytes";
+if(bytes<1024*1024)return(bytes/1024).toFixed(1)+" KB";
+return(bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function getExtension(mime){
+if(mime==="image/png")return "png";
+if(mime==="image/webp")return "webp";
+return "jpg";
+}
+
+function canvasToBlob(canvas,mime,quality){
+return new Promise((resolve,reject)=>{
+canvas.toBlob(blob=>{
+if(blob)resolve(blob);
+else reject(new Error("Could not create the resized image."));
+},mime,quality);
+});
+}
+
+resizeBtn.addEventListener("click",async function(){
+if(!selectedFile||!originalImage)return;
+
+const width=Number(resizeWidth.value);
+const height=Number(resizeHeight.value);
+
+if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>12000||height>12000){
+resizeStatus.textContent="Enter valid width and height between 1 and 12000 pixels.";
+return;
+}
+
+if(width*height>50000000){
+resizeStatus.textContent="The requested image is too large. Choose smaller dimensions.";
+return;
+}
+
+resizeBtn.disabled=true;
+resetBtn.disabled=true;
+clearResult();
+resizeStatus.textContent="Resizing your image...";
+
+try{
+const canvas=document.createElement("canvas");
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext("2d");
+if(!ctx)throw new Error("Your browser could not process this image.");
+
+const mime=resizeFormat.value;
+
+if(mime==="image/jpeg"){
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,width,height);
+}
+
+ctx.drawImage(originalImage,0,0,width,height);
+
+const quality=Number(resizeQuality.value)/100;
+const blob=await canvasToBlob(canvas,mime,mime==="image/png"?undefined:quality);
+
+downloadUrl=URL.createObjectURL(blob);
+
+const extension=getExtension(mime);
+const baseName=selectedFile.name.replace(/\.[^.]+$/,"");
+const outputName=baseName+"-resized."+extension;
+
+resizeResult.innerHTML="";
+const heading=document.createElement("strong");
+heading.textContent="Image resized successfully!";
+const details=document.createElement("p");
+details.textContent="New dimensions: "+width+" × "+height+" pixels | Output size: "+formatSize(blob.size);
+const link=document.createElement("a");
+link.href=downloadUrl;
+link.download=outputName;
+link.textContent="Download Resized Image";
+
+resizeResult.append(heading,details,link);
+resizeResult.style.display="block";
+resizeStatus.textContent="Your resized image is ready to download.";
+
+}catch(error){
+console.error(error);
+resizeStatus.textContent="Could not resize this image. Please try smaller dimensions or another format.";
+}finally{
+resizeBtn.disabled=false;
+resetBtn.disabled=false;
+}
+});
+
+resetBtn.addEventListener("click",function(){
+clearResult();
+resizeWidth.value=originalImage?originalImage.naturalWidth:"";
+resizeHeight.value=originalImage?originalImage.naturalHeight:"";
+resizeFormat.value="image/webp";
+resizeQuality.value=85;
+keepRatio.checked=true;
+updateQuality();
+resizeStatus.textContent="Settings reset to original image dimensions.";
+});
+
+updateQuality();
+</script>
+</body>
+</html>
