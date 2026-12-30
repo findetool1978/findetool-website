@@ -20,7 +20,17 @@ window.findetoolTools = [
     status: "Available Now",
     featured: true
   },
-  {
+  
+      {
+    id: "image-resizer",
+    name: "Image Resizer",
+    description: "Resize JPG, PNG and WebP images to your desired dimensions.",
+    url: "image-resizer.html",
+    icon: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none"><rect x="7" y="7" width="34" height="34" rx="5" stroke="currentColor" stroke-width="2.5"/><path d="M7 19V7h12M29 7h12v12M41 29v12H29M19 41H7V29" stroke="#7049d8" stroke-width="3" stroke-linecap="round"/><path d="M17 17l-5-5m19 19l5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+    category: "Image Tools",
+    status: "Available Now",
+    featured: true
+  },
     id: "qr-code-generator",
     name: "QR Code Generator",
     description: "Create QR codes for links and text.",
