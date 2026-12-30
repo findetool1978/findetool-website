@@ -27,7 +27,10 @@ nav a:hover{color:#2459d3;background:#eef4ff}
 .upload{border:2px dashed #9bb5ed;border-radius:13px;padding:28px 15px;text-align:center;background:#f8faff;margin:22px 0}
 .upload p{color:#667085}
 input[type=file]{max-width:100%;margin-top:12px}
-.preview-box{display:none;text-align:center;background:#f8faff;border:1px solid #e4e9f2;border-radius:12px;padding:16px;margin:20px 0}
+.preview-box{display:none;position:relative;text-align:center;background:#f8faff;border:1px solid #e4e9f2;border-radius:12px;padding:16px;margin:20px 0}
+
+.remove-image-btn{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:#e53935;color:#fff;font-size:23px;line-height:30px;cursor:pointer;font-weight:bold;padding:0}
+.remove-image-btn:hover{background:#c62828}
 .preview-box img{max-width:100%;max-height:300px;object-fit:contain}
 .preview-box p{font-size:13px;color:#667085;overflow-wrap:anywhere}
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
@@ -97,10 +100,10 @@ nav a{margin:0 8px}
 </div>
 
 <div class="preview-box" id="previewBox">
+<button type="button" id="removeImageBtn" class="remove-image-btn" aria-label="Remove selected image">×</button>
 <img id="imagePreview" alt="Selected image preview">
 <p id="originalInfo"></p>
 </div>
-
 <div class="settings">
 <div class="field">
 <label for="resizeWidth">Width (pixels)</label>
@@ -366,7 +369,31 @@ keepRatio.checked=true;
 updateQuality();
 resizeStatus.textContent="Settings reset to original image dimensions.";
 });
+const removeImageBtn=document.getElementById("removeImageBtn");
 
+removeImageBtn.addEventListener("click",function(){
+clearResult();
+
+if(originalUrl){
+URL.revokeObjectURL(originalUrl);
+originalUrl=null;
+}
+
+resizeInput.value="";
+selectedFile=null;
+originalImage=null;
+originalRatio=1;
+
+imagePreview.src="";
+originalInfo.textContent="";
+previewBox.style.display="none";
+
+resizeWidth.value="";
+resizeHeight.value="";
+
+enableControls(false);
+resizeStatus.textContent="Image removed. Please select a new image.";
+});
 updateQuality();
 </script>
 </body>
